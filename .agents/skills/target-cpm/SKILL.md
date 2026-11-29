@@ -30,6 +30,6 @@ Absent from `dist/LIBC.LIB`: `memmove`, `memchr`, `strerror`, `labs`, `system`, 
 | `stdio/MAKELIBC.SUB`, `stdio/M280LIBC.SUB` | Link the corresponding objects |
 | `cpm/` makefile | CRT and BDOS objects |
 
-`zas` flags are in `tool-zas`. The librarian is `dist/LIBR.COM`. Replacing one module is `libr d` then `libr r`, as `cpm/BDOS.AS` comments for `bdoshl.obj`.
+`zas` flags are in `tool-zas`. The librarian is `dist/LIBR.COM`. A same-name replace is `libr r libc.lib module.obj`. `libr d` then `libr r` drops one name and adds another, which is what `cpm/BDOS.AS` does for `bdoshl.obj` and `bdos.obj`. Delete plus replace of the same name writes past the library's `0x1A` padding.
 
 Headers ship in `dist/`, not beside the `.C` files. `_HTC_VERSION` in `dist/STDIO.H` is `3.09-21`.
