@@ -1,4 +1,5 @@
 #include	<ctype.h>
+#include	<errno.h>
 
 static int
 val(c)
@@ -96,14 +97,18 @@ int	base;
 	mag = scan(s, end, base, &neg, &ovf);
 	neg_lim = (unsigned long)0x8000 << 16;
 	if(neg) {
-		if(ovf || mag > neg_lim)
+		if(ovf || mag > neg_lim) {
+			errno = ERANGE;
 			return -2147483647L - 1;
+		}
 		if(mag == neg_lim)
 			return -2147483647L - 1;
 		return -(long)mag;
 	}
-	if(ovf || mag > neg_lim - 1)
+	if(ovf || mag > neg_lim - 1) {
+		errno = ERANGE;
 		return 2147483647L;
+	}
 	return (long)mag;
 }
 
@@ -118,8 +123,10 @@ int	base;
 	unsigned long	mag;
 
 	mag = scan(s, end, base, &neg, &ovf);
-	if(ovf)
+	if(ovf) {
+		errno = ERANGE;
 		return ~0L;
+	}
 	if(neg)
 		return 0L - mag;
 	return mag;

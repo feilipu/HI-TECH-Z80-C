@@ -1,4 +1,5 @@
 #include	<math.h>
+#include	<errno.h>
 
 double
 sqrt(x)
@@ -8,8 +9,11 @@ double	x;
 	short	niter;
 	int	exp;
 
-	if(x <= 0.0)
+	if(x <= 0.0) {
+		if(x < 0.0)
+			errno = EDOM;
 		return 0.0;
+	}
 	og = x;
 	if(og < 1.0)
 		og = 1.0/og;

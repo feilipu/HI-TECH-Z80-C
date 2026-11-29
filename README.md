@@ -1981,3 +1981,4 @@ repair to this list.
 22. 2026-11-30. strtol, strtoul, and strtod clamp on overflow. strtod is in LIBF.
 23. 2026-11-30. clearerr, fdopen, vfprintf, vsprintf, fgetpos, and tmpfile.
 24. 2026-11-30. clock returns -1. difftime returns the difference as a double.
+25. 2026-11-30. errno.h defines EDOM and ERANGE. sqrt, log, asin, and pow set errno.

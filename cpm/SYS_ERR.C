@@ -1,4 +1,4 @@
-short   errno;
+int     errno;
 
 static char uerr[]="Unknown error";
 

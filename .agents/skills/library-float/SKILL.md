@@ -24,7 +24,9 @@ Under `#if z80` in `dist/FLOAT.H`, `FLT_EPSILON` and `DBL_EPSILON` are `1.192092
 
 ## Math
 
-`float/SQRT.C`: `sqrt(x)` for `x <= 0` returns 0. It does not set `errno` or `EDOM`. Newton, at most 20 iterations.
+`float/SQRT.C`: `sqrt(x)` for `x <= 0` returns 0. `x < 0` sets `errno` to `EDOM`. `x == 0` does not. Newton, at most 20 iterations.
+
+`float/LOG.C`: `x < 0` sets `EDOM` and returns 0. `x == 0` sets `ERANGE` and returns 0. `log10` calls `log`. `float/ASIN.C`: `fabs(x) > 1` sets `EDOM` and returns 0. `acos` calls `asin`. `float/EXP.C` `pow` sets `EDOM` and returns 0 when `x < 0` and `y` is not an integer. The polynomials were not rewritten. `EDOM` is 33 and `ERANGE` is 34 (`dist/ERRNO.H`), above the CP/M codes 0..26. `errno` is an `int` in `cpm/SYS_ERR.C`.
 
 `float/ATOF.C` `atof` skips with `isspace` and does not accept a leading `+`. Values 128..255 are `_C` only, so `isspace` is false for them (`library-gen`). The exponent is a `short`; a huge exponent overflows it, and the scale loop can run for a long time. Repeated `* 10` in a 24-bit mantissa loses digits. No digit string returns 0. `strtod` is in the same file. It accepts `+`, and it does not consume an exponent marker that has no digits. No digits returns 0 and leaves `endptr` on the original pointer. It does not set `errno`. There is no `HUGE_VAL`. The `atof` body was not rewritten.
 

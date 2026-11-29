@@ -1,4 +1,5 @@
 #include	<math.h>
+#include	<errno.h>
 
 extern double	eval_poly();
 double
@@ -22,8 +23,10 @@ double	x;
 
 	/* zero or -ve arguments are not defined */
 
-	if(x <= 0.0)
+	if(x <= 0.0) {
+		errno = x < 0.0 ? EDOM : ERANGE;
 		return 0.0;
+	}
 	x = frexp(x, &exp) * 2.0 - 1.0;
 	exp--;
 	x = eval_poly(x, coeff, sizeof coeff/sizeof coeff[0] - 1);

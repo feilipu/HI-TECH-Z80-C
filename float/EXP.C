@@ -1,4 +1,5 @@
 #include	<math.h>
+#include	<errno.h>
 
 extern double	eval_poly();
 double
@@ -49,8 +50,10 @@ double	x, y;
 		return 1.0;
 	if(x < 0.0) {
 		yi = (unsigned long)y;
-		if(yi != y)
+		if(yi != y) {
+			errno = EDOM;
 			return 0.0;
+		}
 		sign = yi & 1;
 		x = -x;
 	}
