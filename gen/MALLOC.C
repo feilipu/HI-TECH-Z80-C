@@ -135,19 +135,17 @@ unsigned short	nbytes;
 	unsigned short		ons;
 	unsigned short		ns;
 
+	if(p == NULL)
+		return malloc(nbytes);
 	xp = (struct store *)p;
-	ns = (nbytes + sizeof(struct store) - 1)/sizeof(struct store);
 	ons = xp[-1].ptr - xp;
-	if(testbusy(xp[-1]))
-		free((char *)xp);
 	if(!(q = (struct store *)malloc(nbytes)) || q == xp)
 		return (char *)q;
 	ns = q[-1].ptr - q;
 	if(ons > ns)
 		ons = ns;
 	bmove((char *)xp, (char *)q, ons * sizeof(struct store));
-	if(q < xp && q+ns > xp)
-		q[q+ns-xp] = allocx;
+	free((char *)xp);
 	return (char *)q;
 }
 
