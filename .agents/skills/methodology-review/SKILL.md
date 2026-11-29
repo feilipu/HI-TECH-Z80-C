@@ -61,7 +61,6 @@ Do not invent findings here. Read the file first.
 - The errno path inside `cpm/BDOS.AS` past its header comment
 - `overlays/`, `pipemgr/`, `am9511/`
 - `cpm/C-ORIG.C` and the body of `z280dist/OPTIMH.C` beyond the `call amul` patterns
-- 32-bit `gen/LMUL.AS` as an algorithm
 - The V7 overlap repair in `realloc`
 - Which register is the single `register` variable (`longjmp`)
 - Whether `LONG_MIN` in `dist/LIMITS.H` fails to compile
