@@ -33,7 +33,7 @@ Audit standard: K&R (1st edition, 1978) plus the ANSI surface this tree actually
 - `register` on one variable. The compiler has a single register variable (`dist/HITECH.H`).
 - Assignment used as a condition.
 - `gets`. It is in K&R and in C89. The bug is the implementation, not the name (`library-stdio`).
-- No `const` on a K&R body. The headers that claim ANSI string functions should have `const`. The bodies need not.
+- A `const` qualifier. This compiler does not treat `const` as a keyword. `extern int f(const char *)` is a syntax error (`const` is parsed as a parameter name), and `const char *s` is an undefined identifier. Do not add `const` to the `dist/` prototypes. The float sources leave the word inside a comment for that reason. `test/TESTAES.C` uses it only under `BACK_TO_TABLES`, which is not defined.
 - A shift count greater than or equal to the width. C leaves it undefined. These helpers clamp (`shll` to 16, `allsh` to 32) and return a defined value. Leave that.
 
 ## Integer promotions and the stack

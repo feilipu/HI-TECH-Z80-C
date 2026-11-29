@@ -35,7 +35,7 @@ When the README, a header comment, and a `.AS` file disagree: the `.AS` is what 
 
 - Undefined cases that wrap: `abs(INT_MIN)`, divide by zero (these helpers return 0), `LONG_MIN / -1`.
 - A shift count that this runtime clamps (`shll` to 16, `allsh` to 32).
-- Modernizing a prototype, adding `const`, or replacing a helper name.
+- Modernizing a prototype, adding `const`, or replacing a helper name. `const` is not a keyword in this compiler (`dialect-kr`).
 - An 8085 port folded into the Z80 CRT. The gate and the illegal ops have their own skills.
 
 ## Proving a change
