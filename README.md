@@ -1970,3 +1970,4 @@ repair to this list.
 11. 2026-11-30. ctype classifies values 128..255 as controls.
 12. 2026-11-30. isprint is false for the space controls.
 13. 2026-11-30. fgets of one byte returns the empty string.
+14. 2026-11-30. FLT_EPSILON and DBL_EPSILON are 1.19209290e-07.

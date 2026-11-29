@@ -1,8 +1,8 @@
 ---
 name: library-float
 description: >
-  HI-TECH float layout (HLDE, 24-bit mantissa) and the float.h constants
-  that do not match it. Use when editing float/*.AS, reviewing a floating
+  HI-TECH float layout (HLDE, 24-bit mantissa). FLT_EPSILON matches
+  the 24-bit format. Use when editing float/*.AS, reviewing a floating
   compare, or reading FLT_EPSILON. /library-float
 ---
 
@@ -18,16 +18,9 @@ From `float/FLOAT.AS`. A value is four bytes. The sign is the MSB of the most si
 
 `am9511/AM9511.AS` is a different `flmul` for that chip. Do not mix the two.
 
-## Header constants that are wrong
+## Header constants
 
-Under `#if z80` in `dist/FLOAT.H`:
-
-```c
-#define FLT_EPSILON  -1.192093
-#define DBL_EPSILON  -1.192093
-```
-
-The comment says "smallest x such that x+1.0 != 1.0". The value is negative and about 1, not about `+1.19209290e-7`. `DBL_MANT_DIG` is defined twice, both as 24; the second comment says "long double" but the name is still `DBL_MANT_DIG`. `LDBL_*` aliases `DBL_*`. `FLT_MIN` `1.084202e-19` and the exponent range ±62/64 describe this format, not IEEE.
+Under `#if z80` in `dist/FLOAT.H`, `FLT_EPSILON` and `DBL_EPSILON` are `1.19209290e-07`. They are the same because `float` and `double` are the same format. The old macros were `-1.192093`. A program that tested the sign returned ticks status 4. The same program compiled against the repaired header returned 42, and the value sat between `1e-7` and `2e-7`. The duplicate `DBL_MANT_DIG` line is gone. `LDBL_*` aliases `DBL_*`. `FLT_MIN` `1.084202e-19` and the exponent range ±62/64 describe this format, not IEEE. The 8086 and m68k half of the header is unchanged.
 
 ## Math
 

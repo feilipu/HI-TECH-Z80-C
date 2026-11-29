@@ -11,9 +11,8 @@
 #if	z80
 #define	FLT_MANT_DIG	24		/* 24 bits in mantissa */
 #define	DBL_MANT_DIG	24		/* ditto for double */
-#define	DBL_MANT_DIG	24		/* ditto long double */
-#define	FLT_EPSILON	-1.192093	/* smallest x, x+1.0 != 1.0 */
-#define	DBL_EPSILON	-1.192093	/* smallest x, x+1.0 != 1.0 */
+#define	FLT_EPSILON	1.19209290e-07	/* smallest x, x+1.0 != 1.0 */
+#define	DBL_EPSILON	1.19209290e-07	/* smallest x, x+1.0 != 1.0 */
 #define	FLT_DIG		6		/* decimal significant digs */
 #define	DBL_DIG		6
 #define	FLT_MIN_EXP	-62		/* min binary exponent */
