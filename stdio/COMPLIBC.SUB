@@ -142,7 +142,12 @@ c
 <stdclean.c \
 <strcat.as \
 <strchr.as \
+<strcoll.c \
 <strcmp.as \
+<strcspn.c \
+<strpbrk.c \
+<strspn.c \
+<strxfrm.c \
 <strcpy.as \
 <strdup.c \
 <strftime.c \

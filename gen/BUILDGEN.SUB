@@ -12,6 +12,6 @@ c
 <lsub.as lxor.as malloc.c max.as memcmp.c memchr.c memcpy.c memmove.as \
 <memset.c pnum.c qsort.c rand.c rcsv.as \
 <rindex.as sbrk.as shar.as shll.as shlr.as strcat.as \
-<strchr.as strcmp.as strcpy.as strlen.as strncat.as \
+<strchr.as strcoll.c strcmp.as strcspn.c strpbrk.c strspn.c strxfrm.c strcpy.as strlen.as strncat.as \
 <strncmp.as strncpy.as strrchr.as swap.as tolower.as \
 <toupper.as wrelop.as xtoi.as

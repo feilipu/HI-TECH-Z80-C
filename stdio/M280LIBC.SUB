@@ -130,7 +130,12 @@ libr
 <shll.obj	\
 <shlr.obj	\
 <strcat.obj	\
+<strcoll.obj	\
 <strcmp.obj	\
+<strcspn.obj	\
+<strpbrk.obj	\
+<strspn.obj	\
+<strxfrm.obj	\
 <strcpy.obj	\
 <strlen.obj	\
 <strncat.obj	\

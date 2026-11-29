@@ -148,7 +148,12 @@ c280
 <e:stdclean.c \
 <e:strcat.as \
 <e:strchr.as \
+<e:strcoll.c \
 <e:strcmp.as \
+<e:strcspn.c \
+<e:strpbrk.c \
+<e:strspn.c \
+<e:strxfrm.c \
 <e:strcpy.as \
 <e:strdup.c \
 <e:strftime.c \

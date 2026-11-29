@@ -12,6 +12,6 @@ libr
 <lsub.obj lxor.obj malloc.obj max.obj memcmp.obj memchr.obj <memcpy.obj memmove.obj \
 <memset.obj pnum.obj qsort.obj rand.obj rcsv.obj \
 <rindex.obj sbrk.obj shar.obj shll.obj shlr.obj strcat.obj \
-<strchr.obj strcmp.obj strcpy.obj strlen.obj strncat.obj \
+<strchr.obj strcoll.obj strcmp.obj strcspn.obj strpbrk.obj strspn.obj strxfrm.obj strcpy.obj strlen.obj strncat.obj \
 <strncmp.obj strncpy.obj strrchr.obj swap.obj tolower.obj \
 <toupper.obj wrelop.obj xtoi.obj

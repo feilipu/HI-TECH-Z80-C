@@ -20,7 +20,9 @@ File size: CP/M 2 records are 128 bytes and the last record's unused count is th
 
 Present, and wrong: see `library-gen` and `library-stdio`. `lmul` and `adiv` were executed and match their contracts.
 
-Absent from `dist/LIBC.LIB`: `system`, `fdopen`. `memchr` is `gen/MEMCHR.C`. `strerror` is `cpm/SYS_ERR.C`. The declaration list and the `LONG_MIN` spelling live in `dialect-kr`. Commented-out string functions stay out. `labs` is in `gen/ABS.AS`.
+Absent from `dist/LIBC.LIB`: `system`, `fdopen`. The declaration list and the `LONG_MIN` spelling live in `dialect-kr`. `labs`, `memchr`, `strerror`, and the C-locale `strcoll` / span functions are in the library (`library-gen`).
+
+The linker scans a library once. A module that calls another library function has to appear earlier than that function. `strcoll` calls `strcmp`, so `strcoll` is ahead of `strcmp`.
 
 ## Rebuild
 

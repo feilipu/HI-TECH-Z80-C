@@ -45,7 +45,9 @@ The header comment says `index` is `strchr` and `rindex` is `strrchr`. A failed 
 
 These were read and match their comments: `strcpy`, `strcat`, `strlen` (pop arguments, push them back, do not touch IX); `strncpy` pads by re-reading the NUL; `strncat` copies at most `n` and always writes a NUL; `strcmp` compares with `cp`, so bytes are unsigned; `STRICMP.AS` exports `_strcasecmp` only (the header macro `stricmp` matches) and folds A–Z only.
 
-The commented-out names (`strcoll`, `strcspn`, `strpbrk`, `strspn`) stay commented out. Do not invent bodies unless that is the task. `strerror` is in `cpm/SYS_ERR.C` and returns `sys_err[err]` when `err` is inside `sys_ner`, otherwise the existing `uerr` string. `gen/MEMCHR.C` compares `unsigned char` values and returns NULL when the count is exhausted. A program that called both used to fail the link (`_memchr` and `_strerror`). The same program after `libr r` returned 42: byte `0x80` was found, a zero count and a miss were NULL, and `strerror(7)` was `sys_err[7]`.
+`strerror` is in `cpm/SYS_ERR.C` and returns `sys_err[err]` when `err` is inside `sys_ner`, otherwise the existing `uerr` string. `gen/MEMCHR.C` compares `unsigned char` values and returns NULL when the count is exhausted. A program that called both used to fail the link (`_memchr` and `_strerror`). The same program after `libr r` returned 42: byte `0x80` was found, a zero count and a miss were NULL, and `strerror(7)` was `sys_err[7]`.
+
+`gen/STRCOLL.C` calls `strcmp`. `gen/STRCSPN.C`, `gen/STRSPN.C`, and `gen/STRPBRK.C` walk the set. `gen/STRXFRM.C` copies in the C locale and returns the length; a count of 0 writes nothing. The linker scans the library once, so `strcoll` is ahead of `strcmp` (`libr d` of `strcmp` and `libr r` of that same object moved it, and the tail stayed `0x1A`). The prototypes in `dist/STRING.H` are the C89 lists. The old `strcoll` comment took `(char *, size_t, char *)`. A program that called the five used to fail the link. After the modules were added it returned 42.
 
 ## Memory
 
