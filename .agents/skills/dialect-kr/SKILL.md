@@ -67,4 +67,4 @@ These are C89 or later names the headers declare and the CP/M build does not pro
 
 ## ctype
 
-`(_ctype_+1)[c]` so `EOF` (-1) reads the leading 0 and every `is*` is false. The table covers 0..127 only. A value 128..255 reads off the end. Pass `unsigned char` values, and do not extend the table casually: every `is*` macro shares it (`library-gen`).
+`(_ctype_+1)[c]` so `EOF` (-1) reads the leading 0 and every `is*` is false. The table covers EOF and 0..255. Bytes 128..255 are `_C` only. A signed `char` of -1 is EOF. Any other negative value still indexes before the table. `isprint` includes `_S`, so a newline is printable (`library-gen`).
