@@ -60,5 +60,4 @@ Do not invent findings here. Read the file first.
 - The errno path inside `cpm/BDOS.AS` past its header comment
 - `overlays/`, `pipemgr/`, `am9511/`
 - `cpm/C-ORIG.C` and the body of `z280dist/OPTIMH.C` beyond the `call amul` patterns
-- The V7 overlap repair in `realloc`
 
