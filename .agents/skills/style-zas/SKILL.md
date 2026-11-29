@@ -34,6 +34,6 @@ lmul:
 
 Do not give a helper a C-style underscore to "match the header". CGEN calls the names in `compiler-hitech`. Z280 `OPTIMH` matches the text `call amul`, `call lmul`, `call csv`, and `jp cret`.
 
-Do not replace `sll` in `BITFIELD.AS` (`cpu-z80`). Do not add 8085 extended mnemonics. Do not port a Z80 helper by assembling it for an 8085: the illegal ops are listed in `cpu-z80`. An 8085 body is a new file, with its own frame, and it is not linked into the Z80 CRT (`library-cpm`).
+Leave `sll` in `BITFIELD.AS`. ZAS encodes it as `sla` (`cpu-z80`). Do not add 8085 extended mnemonics. Do not port a Z80 helper by assembling it for an 8085: the illegal ops are listed in `cpu-z80`. An 8085 body is a new file, with its own frame, and it is not linked into the Z80 CRT (`library-cpm`).
 
 Preserve IX and IY across a C-callable routine, or use `csv` / `cret`. AF, BC, DE, HL, and the alternate set are scratch. `exx` is acceptable in the existing long helpers and nowhere new if the routine must remain re-entrant with respect to the alternate set.

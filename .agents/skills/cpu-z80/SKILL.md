@@ -48,7 +48,7 @@ An 8085 cannot execute these. `cpu-8085` lists the replacements. Do not "port" a
 | `cpdr` | `STRRCHR.AS` |
 | `sll` | `BITFIELD.AS` only |
 
-`sll` is not a documented Zilog mnemonic. Documented left shift is `sla` (0 enters bit 0). The undocumented op often spelled `sll` shifts left and inserts 1. `bfext` / `bfins` build a mask by starting at 1, repeating `sll` `width` times, then decrementing. That mask is correct only if `sll` inserts 0. Confirm the byte ZAS emits before changing bitfield code. Do not replace `sll` with `sla` on a guess, and do not replace it with a sequence that inserts 1.
+`sll` is not a documented Zilog mnemonic. Documented left shift is `sla` (0 enters bit 0). The undocumented op often spelled `sll` is CB 30–37 and inserts 1. ZAS does not emit that byte. `sll e` and `sla e` are both CB 23, `sll l` and `sla l` are both CB 25, and the same row holds for `d` and `h`. The shipped `bitfield` module uses CB 23. `bfext` / `bfins` start at 1, shift `width` times, then decrement, so the mask is right. A width of 0 makes `djnz` run 256 times. No source in this tree emits that width. Leave the mnemonic.
 
 ## `bmove`
 

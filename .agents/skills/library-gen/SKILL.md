@@ -22,6 +22,8 @@ A ticks trace of the shipped library returned the low 16 bits of `2*256` = 0x020
 
 32-bit `almul` / `llmul` (`gen/LMUL.AS`) is a different routine. Its algorithm was not proved.
 
+`gen/BITFIELD.AS` builds a mask from 1 by `sll`, then decrements. ZAS encodes `sll` as `sla` (CB 23 for `e`, 0 enters bit 0). The shipped module contains that byte. The mask is right. A width of 0 makes `djnz` run 256 times. No source here emits width 0. Leave the mnemonic.
+
 ## 16-bit signed divide — checked, not a defect
 
 `gen/IDIV.AS`, `adiv`. `ld a,h` does not affect flags. `ld a,h` / `xor d` / `ld a,h` / `push af` keeps the quotient sign in the flags and the dividend high byte in A. `pop af` / `call m,negat` negates the quotient from that xor. The remainder is then negated from the dividend. `negif` tests `bit 7,h` and does not use A.

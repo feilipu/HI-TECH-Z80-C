@@ -71,7 +71,7 @@ Rows = high nibble, columns = low nibble. Cell: **Zilog**.
 
 ## CB prefix grid
 
-Second byte. `sll` (row **3**, CB 30–37) is **undocumented**. `gen/BITFIELD.AS` already uses this mnemonic. Documented left shift is `sla` (0 enters bit 0). The byte ZAS emits is the authority.
+Second byte. Documented left shift is `sla` (row **2**, 0 enters bit 0). Row **3** (CB 30–37) is the undocumented `sll` that inserts 1. ZAS encodes the mnemonic `sll` as row **2**: `sll e` is CB 23, the same byte as `sla e`. `gen/BITFIELD.AS` uses that mnemonic and the shipped module contains CB 23.
 
 |    | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | A | B | C | D | E | F |
 |----|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -258,11 +258,11 @@ Flags `------`. Cyc 4, or 7 if `(hl)` is involved. `halt` (76): 1 byte, **4** T,
 
 ## Undocumented Z80 (clrhome pink)
 
-Pink on clrhome. These are undocumented Z80 ops, not the purple set below. Prefer documented ops in new code. `sll` is already in `gen/BITFIELD.AS`; leave it until the emitted byte is known.
+Pink on clrhome. These are undocumented Z80 ops, not the purple set below. Prefer documented ops in new code. ZAS does not emit CB 30–37 for the mnemonic `sll`. It emits the `sla` byte (row 2).
 
 | Form | Encoding | Cyc | Notes |
 |------|----------|-----|-------|
-| `sll r` / `sll (hl)` | CB 30–37 | 8 / 15 | shift left, copy 1 into bit 0 |
+| `sll r` / `sll (hl)` | CB 30–37 | 8 / 15 | shift left, copy 1 into bit 0. ZAS does not emit this |
 | `ixh` / `ixl` / `iyh` / `iyl` | DD/FD + H/L slot | 8 | 8-bit half of IX/IY. Not with `(hl)` |
 | `in (c)` / `in f,(c)` | ED 70 | 12 | sets flags from the port byte; no register load |
 | `out (c),0` | ED 71 | 12 | writes 0 (some CMOS chips write 255) |

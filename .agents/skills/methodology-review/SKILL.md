@@ -22,7 +22,7 @@ The compiler passes (`CPP`, `P1`, `CGEN`, `OPTIM`, `ZAS`, `LINQ`) are binaries i
 
 | Class | Meaning | Example |
 |-------|---------|---------|
-| (a) | Wrong under K&R, or under the contract this code generator actually emits | none open in the checked runtime; `sll` in `BITFIELD.AS` is still unmeasured |
+| (a) | Wrong under K&R, or under the contract this code generator actually emits | none open in the checked runtime |
 | (b) | The shipped header promises C89, and the body does not | `LONG_MIN` is `-2147483648` |
 | (c) | The header or README names a function and no body is linked | `system` |
 | (d) | Not a defect | Implicit `int`, old-style definitions, signed `char`, 16-bit `int`, `float` the same as `double`, `gets` existing, `_IOMYBUF` polarity |
@@ -64,5 +64,4 @@ Do not invent findings here. Read the file first.
 - 32-bit `gen/LMUL.AS` as an algorithm
 - The V7 overlap repair in `realloc`
 - Which register is the single `register` variable (`longjmp`)
-- The byte ZAS emits for `sll` (`cpu-z80`)
 - Whether `LONG_MIN` in `dist/LIMITS.H` fails to compile
