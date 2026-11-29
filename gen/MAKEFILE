@@ -16,7 +16,7 @@ ENHUFF	= /usr/hitech/bin/enhuff
 SRCS	= abs.as allsh.as alrsh.as asallsh.as asalrsh.as asar.as \
 	  asdiv.as asladd.as asland.as asll.as asllrsh.as aslmul.as \
 	  aslor.as aslr.as aslsub.as aslxor.as asmod.as asmul.as \
-	  atoi.as atol.c bitfield.as blkclr.as blkcpy.c bmove.as \
+	  atoi.as atol.c strtol.c bitfield.as blkclr.as blkcpy.c bmove.as \
 	  calloc.c csv.as ctype.c ctype_.c brelop.as wrelop.as frelop.as \
 	  getsp.as div.c cldiv.c bsearch.c idiv.as imul.as index.as inout.as \
 	  iregset.as isalpha.as isdigit.as islower.as isspace.as isupper.as \
@@ -32,7 +32,7 @@ OBJS	= memcpy.obj memcmp.obj memchr.obj memmove.obj memset.obj \
 	  abs.obj asallsh.obj allsh.obj asalrsh.obj asar.obj \
 	  asdiv.obj asladd.obj asland.obj asll.obj asllrsh.obj \
 	  aslmul.obj aslor.obj aslsub.obj aslxor.obj asmod.obj \
-	  atoi.obj atol.obj bitfield.obj blkclr.obj blkcpy.obj calloc.obj \
+	  atoi.obj atol.obj strtol.obj bitfield.obj blkclr.obj blkcpy.obj calloc.obj \
 	  asmul.obj ctype_.obj getsp.obj index.obj strchr.obj \
 	  inout.obj iregset.obj isalpha.obj isdigit.obj \
 	  islower.obj isspace.obj isupper.obj ladd.obj land.obj \

@@ -26,6 +26,6 @@ Under `#if z80` in `dist/FLOAT.H`, `FLT_EPSILON` and `DBL_EPSILON` are `1.192092
 
 `float/SQRT.C`: `sqrt(x)` for `x <= 0` returns 0. It does not set `errno` or `EDOM`. Newton, at most 20 iterations.
 
-`float/ATOF.C` skips with `isspace`. Values 128..255 are `_C` only, so `isspace` is false for them (`library-gen`). The exponent is a `short`; a huge exponent overflows it, and the scale loop can run for a long time. Repeated `* 10` in a 24-bit mantissa loses digits. No digit string returns 0.
+`float/ATOF.C` `atof` skips with `isspace` and does not accept a leading `+`. Values 128..255 are `_C` only, so `isspace` is false for them (`library-gen`). The exponent is a `short`; a huge exponent overflows it, and the scale loop can run for a long time. Repeated `* 10` in a 24-bit mantissa loses digits. No digit string returns 0. `strtod` is in the same file. It accepts `+`, and it does not consume an exponent marker that has no digits. No digits returns 0 and leaves `endptr` on the original pointer. It does not set `errno`. There is no `HUGE_VAL`. The `atof` body was not rewritten.
 
 `math.h` declares `sin`, `cos`, `tan`, `log`, `pow`, `exp`, and the rest. Those files were not audited. Do not claim they set `errno`.

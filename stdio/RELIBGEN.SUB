@@ -3,7 +3,7 @@ libr
 <abs.obj allsh.obj alrsh.obj asallsh.obj asalrsh.obj asar.obj \
 <asdiv.obj asladd.obj asland.obj asll.obj asllrsh.obj \
 <aslmul.obj aslor.obj aslr.obj aslsub.obj aslxor.obj \
-<asmod.obj asmul.obj atoi.obj atol.obj bitfield.obj \
+<asmod.obj asmul.obj atoi.obj atol.obj strtol.obj bitfield.obj \
 <blkclr.obj blkcpy.obj bmove.obj brelop.obj calloc.obj csv.obj \
 <ctype.obj ctype_.obj frelop.obj getsp.obj div.obj cldiv.obj bsearch.obj idiv.obj imul.obj \
 <index.obj inout.obj iregset.obj isalpha.obj isdigit.obj \

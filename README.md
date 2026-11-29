@@ -1978,3 +1978,4 @@ repair to this list.
 19. 2026-11-30. memchr scans unsigned bytes. strerror uses the CP/M error table.
 20. 2026-11-30. strcoll, strxfrm, strcspn, strpbrk, and strspn follow the C locale.
 21. 2026-11-30. div and ldiv divide toward zero. bsearch and atexit are in the library.
+22. 2026-11-30. strtol, strtoul, and strtod clamp on overflow. strtod is in LIBF.

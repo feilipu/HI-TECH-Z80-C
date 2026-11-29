@@ -20,9 +20,9 @@ File size: CP/M 2 records are 128 bytes and the last record's unused count is th
 
 Present, and wrong: see `library-gen` and `library-stdio`. `lmul` and `adiv` were executed and match their contracts.
 
-Absent from `dist/LIBC.LIB`: `system`, `fdopen`. The declaration list and the `LONG_MIN` spelling live in `dialect-kr`. `labs`, `memchr`, `strerror`, and the C-locale `strcoll` / span functions are in the library (`library-gen`).
+Absent from `dist/LIBC.LIB`: `system`, `fdopen`. The declaration list and the `LONG_MIN` spelling live in `dialect-kr`. `labs`, `memchr`, `strerror`, and the C-locale `strcoll` / span functions are in the library (`library-gen`). `strtol` and `strtoul` are in `LIBC`. `atof` and `strtod` are in `dist/LIBF.LIB`. `C file.c` links `LIBC.LIB` only. `-LF` adds `LIBF.LIB`.
 
-The linker scans a library once. A module that calls another library function has to appear earlier than that function, unless the program already named the callee. `strcoll` is ahead of `strcmp`. `div` is ahead of `idiv`, `cldiv` is ahead of the assembly `ldiv`, and `bsearch` is ahead of `imul`. Moving an existing module is `libr x` to extract it, `libr d` to drop it, then `libr r` of that same object. The tail stayed `0x1A` when the object was the one just extracted.
+The linker scans a library once. A module that calls another library function has to appear earlier than that function, unless the program already named the callee. `strcoll` is ahead of `strcmp`. `div` is ahead of `idiv`, `cldiv` is ahead of the assembly `ldiv`, and `bsearch` is ahead of `imul`. `strtol` is ahead of `ldiv`, `lmul`, `ladd`, and `ctype_`. Moving an existing module is `libr x` to extract it, `libr d` to drop it, then `libr r` of that same object. The tail stayed `0x1A` when the object was the one just extracted. Extract the object from the library being edited. The Z280 helper objects are not the Z80 bytes.
 
 ## Rebuild
 

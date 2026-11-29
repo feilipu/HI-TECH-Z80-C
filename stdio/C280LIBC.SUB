@@ -31,6 +31,7 @@ c280
 <e:assert.c \
 <e:atoi.as \
 <e:atol.c \
+<e:strtol.c \
 <e:bdos.as \
 <e:bios.as \
 <e:bitfield.as \

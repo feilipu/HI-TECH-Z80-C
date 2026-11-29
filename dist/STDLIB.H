@@ -23,6 +23,9 @@ extern int	errno;			/* system error number */
 extern double	 atof(char *);
 extern int	 atoi(char *);
 extern long	 atol(char *);
+extern double	 strtod(char *, char **);
+extern long	 strtol(char *, char **, int);
+extern unsigned long	 strtoul(char *, char **, int);
 extern int	 rand(void);
 extern void	 srand(unsigned int);
 extern void	*calloc(size_t, size_t);

@@ -98,6 +98,7 @@ libr
 <aslsub.obj	\
 <aslxor.obj	\
 <atoi.obj 	\
+<strtol.obj	\
 <atol.obj 	\
 <blkclr.obj	\
 <blkcpy.obj	\

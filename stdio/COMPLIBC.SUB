@@ -25,6 +25,7 @@ c
 <assert.c \
 <atoi.as \
 <atol.c \
+<strtol.c \
 <bdos.as \
 <bios.as \
 <bitfield.as \
