@@ -1984,3 +1984,4 @@ repair to this list.
 25. 2026-11-30. errno.h defines EDOM and ERANGE. sqrt, log, asin, and pow set errno.
 26. 2026-11-30. setlocale accepts "C" and "". localeconv returns the C locale.
 27. 2026-11-30. printf %i and scanf %u. scanf %s reads a token longer than 255 characters.
+28. 2026-11-30. LONG_MIN is (-2147483647L - 1). The old spelling was 0.
