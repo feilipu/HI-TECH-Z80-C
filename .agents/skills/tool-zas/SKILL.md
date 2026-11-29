@@ -3,8 +3,8 @@ name: tool-zas
 description: >
   ZAS assembler syntax for this tree: psect, global, defb/defw/defm/defs,
   numeric local labels, and the object file the linker consumes.
-  Use when writing or assembling a .AS file, or when an 8085 mnemonic
-  is rejected. /tool-zas
+  Use when writing or assembling a .AS file, running ZAS under RunCPM,
+  or when an 8085 mnemonic is rejected. /tool-zas
 ---
 
 # Tool — ZAS
@@ -12,6 +12,24 @@ description: >
 `dist/ZAS.COM` is the assembler. Sources in this tree are `.AS` (the makefile suffix is `.as`). ZAS is Zilog. It does not accept 8085 extended mnemonics (`sub hl,bc`, `sra hl`, `rl de`, `ld de,hl+*`, `ld de,sp+*`, `rst v`, `ld (de),hl`, `jp k`, `jp nk`, `ld hl,(de)`). Those bytes are Z80 prefixes here. An 8085 mode does not exist yet (`cpu-8085`).
 
 Several source files named on one command are assembled as one module. Invoke ZAS once per file.
+
+## Running it
+
+On this machine ZAS is already on the RunCPM disk. The disk, `LINQ`, and `$EXEC.COM` are in `target-cpm`. Run `runcpm` from `/opt/RunCPM`. Drive A user 0 is `A/0`, and host names are uppercase. Copy the `.AS` source there. The makefile flags are `-J -X`.
+
+```
+cd /opt/RunCPM
+cp IMUL.AS A/0/IMUL.AS
+(printf 'ZAS -J -X IMUL.AS\r'; sleep 1; printf 'EXIT\r') | runcpm
+```
+
+That writes `A/0/IMUL.OBJ`. `sleep 1` covers `IMUL.AS`. A larger source needs a longer sleep before `EXIT`. The log ends with `Terminating RunCPM.` ZAS reads the console, so an `EXIT` already waiting in the pipe is consumed, the CCP stays at `A0>` on stdin EOF, and `runcpm` spins. Kill that process.
+
+The object is the format below. `LINQ` on that disk links it. Which host debugs the linked `.COM` is `methodology-review`.
+
+z88dk-ticks loads a `.COM` at `0100h` and traps calls to addresses 0 and 5. It has no CCP. A `--` argument list is copied to `0080h` only when `--` follows the filename. The FCB at `005Ch` is left empty. The word at address 6 reads `0xC9FE`, the trap bytes, and the CRT treats address 6 as the BDOS base (`library-cpm`). The BDOS file hook lowercases host names. Assemble with RunCPM.
+
+pasmo, the Ubuntu `z80asm`, um80, and z88dk `z80asm` do not accept this syntax. um80 speaks MACRO-80.
 
 ## Flags this tree passes
 

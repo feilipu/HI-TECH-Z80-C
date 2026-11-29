@@ -2,7 +2,7 @@
 name: library-gen
 description: >
   Confirmed faults in the HI-TECH gen/ runtime: strtok, index versus
-  strchr, memcmp, malloc, qsort. Multiply, signed divide, and memcpy
+  strchr, malloc, qsort. Multiply, signed divide, memcpy, and memcmp
   were checked under z88dk-ticks. Use when reviewing or editing
   gen/*.AS or gen/*.C, or when a program miscomputes *, /, strings,
   or malloc. /library-gen

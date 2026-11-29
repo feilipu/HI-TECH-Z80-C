@@ -39,14 +39,14 @@ Flat layout. Directory name equals the YAML `name:`. No category folders.
 
 | Skill | When |
 |-------|------|
-| `cpu-z80` | Z80 ops this runtime actually uses; flags those helpers rely on |
+| `cpu-z80` | Z80 flag table and opcode map; ops this runtime actually uses |
 | `cpu-8085` | 8085 port, extended ops, which current helpers are illegal there |
 
 ### Assembler
 
 | Skill | When |
 |-------|------|
-| `tool-zas` | ZAS syntax: `psect`, `global`, local labels, object format |
+| `tool-zas` | ZAS syntax, and assembling a `.AS` file under RunCPM |
 | `style-zas` | Writing or editing a `.AS` file in this tree |
 
 ### Libraries and target
@@ -57,14 +57,14 @@ Flat layout. Directory name equals the YAML `name:`. No category folders.
 | `library-stdio` | `stdio/` : `FILE`, `gets`, `setvbuf`, printf/scanf |
 | `library-float` | `float/` format, compare, math, `float.h` constants |
 | `library-cpm` | `cpm/` startup, BDOS, BIOS, signals, exit |
-| `target-cpm` | TPA, stack, rebuild, file sizes, what the headers promise but the build omits |
+| `target-cpm` | TPA, stack, rebuild, and the RunCPM disk that holds C, LINQ, and LIBC |
 
 ### Method
 
 | Skill | When |
 |-------|------|
-| `methodology-review` | Adversarial review of this tree. How to classify a finding |
+| `methodology-review` | Classify a finding, and prove a repair with RunCPM or z88dk-ticks |
 
 ## Provenance
 
-The flat `.agents/skills/<name>/SKILL.md` layout matches other agent packs used for Z80 and 8085 work. Those packs are not inputs. Do not open them to answer a question about this tree. This file is the last place that mentions them.
+The flat `.agents/skills/<name>/SKILL.md` layout matches other agent packs used for Z80 and 8085 work. Those packs are not inputs. Do not open them to answer a question about this tree. `cpu-z80` holds the Z80 opcode and flag map. Do not open another pack to re-derive a flag. This file is the last place that mentions them.

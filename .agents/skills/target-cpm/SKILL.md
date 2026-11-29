@@ -2,9 +2,10 @@
 name: target-cpm
 description: >
   CP/M target facts for HI-TECH Z80 C: TPA at 0100h, stack under the BDOS,
-  how LIBC is rebuilt, and which headers the shipped library does not satisfy.
-  Use when linking a CP/M program, rebuilding LIBC, or judging a missing symbol.
-  /target-cpm
+  how LIBC is rebuilt, which headers the shipped library does not satisfy,
+  and the RunCPM disk that holds the compiler.
+  Use when linking a CP/M program, rebuilding LIBC, judging a missing symbol,
+  or running C, LINQ, or LIBR. /target-cpm
 ---
 
 # Target — CP/M
@@ -33,3 +34,17 @@ Absent from `dist/LIBC.LIB`: `memmove`, `memchr`, `strerror`, `labs`, `system`, 
 `zas` flags are in `tool-zas`. The librarian is `dist/LIBR.COM`. A same-name replace is `libr r libc.lib module.obj`. `libr d` then `libr r` drops one name and adds another, which is what `cpm/BDOS.AS` does for `bdoshl.obj` and `bdos.obj`. Delete plus replace of the same name writes past the library's `0x1A` padding.
 
 Headers ship in `dist/`, not beside the `.C` files. `_HTC_VERSION` in `dist/STDIO.H` is `3.09-21`.
+
+## RunCPM disk
+
+The compiler disk is `/opt/RunCPM`. Run `runcpm` (`/usr/local/bin/runcpm`) with that directory as the current directory. Drive A user 0 is `A/0`. Names are uppercase. Emulator rebuild notes are `/opt/RunCPM/USAGE.txt`.
+
+`dist/HTC-INS.SUB` is the CP/M Plus install. The extract line is `nulu htc-bin.lbr -e A0: -x`. That has been run here with NULU 1.52. `NULU.COM` and `HTC-BIN.LBR` are still on `A/0`. The `.COM`, `.LIB`, and `.OBJ` members match `dist/`. Headers are that same text padded to a 128-byte record. `SET` from the rest of `HTC-INS.SUB` is CP/M Plus and was not run.
+
+`C.COM` is a copy of `C309-21.COM`, the v3.09-21 driver. `C309.COM` is the older driver and is still on the disk. `A/0/ENVIRON` holds `HITECH=0:A:` and `TMP=A:`. `$EXEC.COM` is the program the driver runs to chain CPP, P1, CGEN, OPTIM, ZAS, and LINQ. ZAS invocation is `tool-zas`.
+
+This RunCPM treats `$$$.SUB` on drive A as a submit file. The stock check was `$???????.???`, which also matches `$EXEC.COM`: the CCP runs that file and deletes it. `/opt/RunCPM/RunCPM/disk.h` `_CheckSUB` now names `$$$.SUB` only. Keep that if you rebuild.
+
+Not in `htc-bin.lbr`: `DEHUFF.COM`, `C-ORIG.COM`, `LIBCORIG.LIB`, `LIBFORIG.LIB`. They stay in `dist/`.
+
+ZXCC (https://github.com/agn453/ZXCC) runs these `.COM` files from the host shell, including the `$$EXEC.$$$` batch file. It is not installed. Use it when the command must return to the shell with no CCP session. RunCPM is the disk and the runtime. A finished `.COM` is debugged with z88dk-ticks (`methodology-review`).

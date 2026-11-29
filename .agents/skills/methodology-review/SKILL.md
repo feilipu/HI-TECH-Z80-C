@@ -2,8 +2,9 @@
 name: methodology-review
 description: >
   How to review HI-TECH Z80 C without filing K&R as a bug. Classification,
-  which file wins when the README and the source disagree, and which areas
-  are still unread. Use when auditing this tree or triaging a reported fault.
+  which file wins when the README and the source disagree, which areas
+  are still unread, and whether RunCPM or z88dk-ticks proves a change.
+  Use when auditing this tree, triaging a fault, or checking a repair.
   /methodology-review
 ---
 
@@ -36,6 +37,19 @@ When the README, a header comment, and a `.AS` file disagree: the `.AS` is what 
 - A shift count that this runtime clamps (`shll` to 16, `allsh` to 32).
 - Modernizing a prototype, adding `const`, or replacing a helper name.
 - An 8085 port folded into the Z80 CRT. The gate and the illegal ops have their own skills.
+
+## Proving a change
+
+RunCPM assembles and runs CP/M programs. z88dk-ticks debugs a finished `.COM`, and that is the stronger correctness check for a repair.
+
+| Job | Tool |
+|-----|------|
+| Assemble a `.AS` file. Run a `.COM` that needs a CCP, a command tail, or files | RunCPM, `/usr/local/bin/runcpm`. The drive and the ZAS command are in `tool-zas`. A program that does not read the console is `printf 'NAME\rEXIT\r' \| runcpm` from that drive root |
+| Debug a finished `.COM`: exit byte, instruction trace, breakpoints, cycles | `z88dk-ticks -mz80 file.com` (`/data/z88dk/bin/z88dk-ticks`). The file loads at `0100h`. Calls to 0 and 5 are BDOS. After `_exit` the low byte of the status word is at `0080h` (`cpm/_EXIT.AS`), and ticks returns that byte. At startup that address is the command tail (`library-cpm`). `-trace` disassembles. `-d` is the debugger. `-start`, `-end`, and `-pc` bound a count. Usage is bare `z88dk-ticks`. `-h` is read as a filename |
+
+ZAS writes an `.OBJ`. An `.OBJ` does not run. `LINQ` on the RunCPM disk links it (`target-cpm`).
+
+`zcc +cpm` is sccz80. It can logic-check C that does not depend on the registers this code generator returns. A change in `gen/*.AS` is proven by running the bytes ZAS produced.
 
 ## Still unread
 
