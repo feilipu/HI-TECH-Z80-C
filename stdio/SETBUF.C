@@ -27,6 +27,9 @@ setvbuf(register FILE * stream, register char * buf, int mode, size_t size)
 
 	case _IOLBF:	/* Line buffered or */
 	case _IOFBF:	/* Fully buffered */
+		if(buf && buf != stream->_base &&
+		    !(stream->_flag & _IOMYBUF) && stream->_base)
+			_buffree(stream->_base);
 		if(buf)
 			stream->_flag |= _IOMYBUF;
 		if(!buf && !(buf = stream->_base)) {

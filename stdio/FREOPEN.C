@@ -60,6 +60,8 @@ register FILE *	iob;
 	if(!(iob->_flag & (_IONBF|_IOMYBUF))) {
 		iob->_base = _bufallo();
 		iob->_size = BUFSIZ;
+		if(iob->_base == (char *)0)
+			iob->_base = (char *)-1;
 	}
 	if(iob->_base == (char *)-1) {
 		iob->_base = (char *)0;

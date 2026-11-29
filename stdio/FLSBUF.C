@@ -14,7 +14,8 @@ _flsbuf(char c, register FILE * f)
 	}
 	if(f->_size == 0) {
 		if(f->_flag & (_IONBF|_IOMYBUF) || isatty(fileno(f)) ||
-			(f->_base = _bufallo()) == (char *)-1) {
+			(f->_base = _bufallo()) == (char *)-1 ||
+			f->_base == (char *)0) {
 			f->_base = (char *)0;
 			f->_size = 0;
 			f->_flag |= _IONBF;

@@ -1,8 +1,8 @@
 ---
 name: library-stdio
 description: >
-  HI-TECH stdio faults and the FILE contract: fgets(n==1) returns NULL,
-  setvbuf treats sbrk failure as a buffer. gets strips a newline only.
+  HI-TECH stdio faults and the FILE contract: fgets(n==1) returns NULL.
+  gets strips a newline only. setvbuf rejects an sbrk failure.
   Use when editing stdio/, or when printf, fopen, or buffering looks wrong.
   /library-stdio
 ---
@@ -19,7 +19,7 @@ On the Z80, `dist/STDIO.H` sets `BUFSIZ` to 512 and `_NFILE` to 8. `_iob` is tha
 
 `fgets(s, 1, f)` decrements `n` to 0, skips the loop, writes a NUL, and returns NULL because nothing was stored. Callers that pass 1 get NULL rather than an empty string. The `--n` guard is the fix that stopped `fgets` writing past the buffer (README, Mark Ogden). Leave that guard in place.
 
-`stdio/BUF.C` `_bufallo` returns `(char *)sbrk(BUFSIZ)` with no test. `sbrk` failure is HL = -1 (`gen/SBRK.AS`). `setvbuf` accepts that pointer because it only tests the pointer as a boolean, and `(char *)-1` is true. `freopen` does compare `_base` with `(char *)-1`. A second `setvbuf` that installs a user buffer over a library buffer overwrites `_base` without `_buffree`, so the old block leaks. `setvbuf` then sets `_cnt` to 0. The header's C89 rule is to call it before other I/O on that stream.
+`stdio/BUF.C` `_bufallo` returns NULL when `sbrk` returns -1 (`gen/SBRK.AS`). `setvbuf` then returns -1. The old body handed back `(char *)-1`, and `setvbuf` treated that pointer as a buffer: with the heap full, ticks status was 4 and `stdout->_base` was `(char *)-1`. The same program after `libr r` returned 42. `fopen` of a new file still succeeded before the heap was full. `freopen` maps a null buffer onto the existing `(char *)-1` failure path. `_flsbuf` treats a null buffer as no buffer. A user buffer that replaces a library buffer is passed to `_buffree` first. `_IOMYBUF` set still means the user owns the buffer.
 
 ## Not the bug
 
