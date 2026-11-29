@@ -48,7 +48,7 @@ register char *	fmt;
 int **		args;
 {
 	uchar	c, sign, base, n, noass,len;
-	char	width ;
+	int	width;
 	char *	sptr;
 	int	ch;
 	long	val;
@@ -146,6 +146,10 @@ loop:
 			case 'x':
 				base = 16;
 				break ;
+
+			case 'u':
+				base = 10;
+				break;
 
 			case 's':
 				wspace();

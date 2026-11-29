@@ -55,8 +55,7 @@ ZAS writes an `.OBJ`. An `.OBJ` does not run. `LINQ` on the RunCPM disk links it
 
 Do not invent findings here. Read the file first.
 
-- `stdio/DOPRNT.C`, `stdio/DOSCAN.C`
-- `float/` other than `FLOAT.AS` (format and `frelop` flags), `SQRT.C`, and `ATOF.C`
+- `float/` other than `FLOAT.AS` (format and `frelop` flags), `SQRT.C`, `ATOF.C`, and the `e`/`f`/`g` path in `DOPRNT.C`
 - `cpm/` file I/O past the `_sigchk` call sites (`READ.C`, `WRITE.C`, seek, FCB)
 - The errno path inside `cpm/BDOS.AS` past its header comment
 - `overlays/`, `pipemgr/`, `am9511/`

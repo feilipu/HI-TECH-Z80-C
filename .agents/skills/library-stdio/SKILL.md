@@ -44,6 +44,10 @@ On the Z80, `dist/STDIO.H` sets `BUFSIZ` to 512 and `_NFILE` to 8. `_iob` is tha
 
 A program that called the missing names used to fail the link (`_fdopen`, `_tmpnam`, `_tmpfile`, `_fgetpos`, `_fsetpos`, `_vfprintf`, `_vsprintf`). `clearerr` was compiled as `_clearerr`. The same program after `libr r` returned 42.
 
-## Not reviewed
+## printf and scanf
 
-`DOPRNT.C` and `DOSCAN.C` (printf and scanf) were not line-audited. Do not claim they match C89, and do not invent a format bug without reading them. `_doprnt` keeps the destination `FILE` in a static. A printf that re-enters printf corrupts the outer call. That is historic.
+`stdio/DOPRNT.C` and `float/DOPRNT.C` handle `d`, `i`, `u`, `o`, `x`, `c`, `s`, and `l`. Upper case `D`, `O`, and `X` are long. The float copy also handles `e`, `f`, `g`, and `U`. There is no `p`, `n`, or scan set. `%%` prints `%` through the default case. A null `%s` prints `(null)`. The destination `FILE` is a static. A printf that re-enters printf corrupts the outer call. That stays.
+
+`stdio/DOSCAN.C` and `float/DOSCAN.C` handle `d`, `u`, `o`, `x`, `s`, `c`, and `l`. The float copy also handles `f`. `%h` changes nothing, because `short` is `int`. There is no `%i` (base 0), `%p`, `%n`, or scan set. `%s` still stops when the character equals the next character of the format. The field width was a `char`, so an unlimited `%s` stopped after 256 characters. It is an `int`. A program returned 70: `%i` printed `i`, `%u` assigned nothing, and a 300-character `%s` was short. `%d`, `%5s`, and a negative `%d` were already right. The same program returned 42 with `LIBC` and again with `-LF`.
+
+`_doprnt` still returns no count. Do not make it re-entrant.

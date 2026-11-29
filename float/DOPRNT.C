@@ -88,6 +88,7 @@ int *		a;
 				break;
 			case 'd':
 			case 'D':
+			case 'i':
 				sign = 1;
 				break;
 

@@ -1983,3 +1983,4 @@ repair to this list.
 24. 2026-11-30. clock returns -1. difftime returns the difference as a double.
 25. 2026-11-30. errno.h defines EDOM and ERANGE. sqrt, log, asin, and pow set errno.
 26. 2026-11-30. setlocale accepts "C" and "". localeconv returns the C locale.
+27. 2026-11-30. printf %i and scanf %u. scanf %s reads a token longer than 255 characters.
