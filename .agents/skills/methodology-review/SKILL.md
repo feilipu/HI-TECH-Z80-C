@@ -61,5 +61,4 @@ Do not invent findings here. Read the file first.
 - `overlays/`, `pipemgr/`, `am9511/`
 - `cpm/C-ORIG.C` and the body of `z280dist/OPTIMH.C` beyond the `call amul` patterns
 - The V7 overlap repair in `realloc`
-- Which register is the single `register` variable (`longjmp`)
 

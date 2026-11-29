@@ -52,6 +52,8 @@ After `csv`:
 
 `cret` is `ld sp,ix / pop ix / pop iy / ret`. Locals are below IX. The caller still removes the arguments.
 
+`dist/HITECH.H` says the Z80 has one `register` variable. CGEN puts it in that frame. A `register` loop index is still `(ix+d)` after `OPTIM`. BC, DE, and HL are expression scratch. `longjmp` does not need another slot for it (`library-gen`).
+
 `ncsv` is `csv` plus a word stored immediately after the `call ncsv` instruction. That word is added to SP (it is negative) to allocate locals. The return into the function is the address after that word.
 
 `rcsv` (`gen/RCSV.AS`) builds the same frame, then loads argument 0 into HL, argument 1 into DE, argument 2 into BC, and jumps through IY. Helpers that `call rcsv` and finish with `jp cret` are using this preload. Do not reorder those registers.

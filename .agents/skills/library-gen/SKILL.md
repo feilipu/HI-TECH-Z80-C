@@ -81,7 +81,7 @@ These were read and match their comments: `strcpy`, `strcat`, `strlen` (pop argu
 
 `gen/CTYPE_.C` is 257 bytes: a leading 0 for `EOF`, then 0..255. Bytes 128..255 are `_C` only. `_S` is set on tab, LF, VT, FF, CR, and space. `_B` (0x80) is set on space only. `isprint` tests `_B` instead of `_S`, so space and the graphic characters are printable and the space controls are not. `isspace` still tests `_S`. `isgraph` includes neither `_S` nor `_B`. The old `isprint` included `_S`, so a newline and a tab were printable (ticks status 4). The same program after `libr r` returned 42.
 
-`gen/LONGJMP.AS` with `jmp_buf` of `int[4]` saves SP, IX, the return address, and IY. A zero value returns 1. It does not save the alternate set. Which CPU register holds the single `register` variable was not confirmed; if it is not IX or IY, `longjmp` drops it.
+`gen/LONGJMP.AS` with `jmp_buf` of `int[4]` saves SP, IX, the return address, and IY. A zero value returns 1. It does not save the alternate set. CGEN keeps a `register` variable in the IX frame, not in BC, DE, HL, or the alternate set. A loop marked `register` still loaded and stored `(ix+d)` after `OPTIM`. Restoring SP and IX restores that local. Do not extend `jmp_buf`.
 
 `gen/ABS.AS` leaves `abs(INT_MIN)` negative. Undefined; do not "fix" it into a wider type. `_labs` is the same negation on a 32-bit HLDE value (high word in HL, low word in DE). `labs(LONG_MIN)` stays negative. A program that called `labs` used to fail the link (`undefined symbol: _labs`). After `libr r` it returned 42: `0`, `45`, `-45`, and `-1` were right, `LONG_MIN` stayed negative, and `abs` still returned 3.
 
