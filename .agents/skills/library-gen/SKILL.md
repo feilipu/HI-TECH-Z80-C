@@ -3,8 +3,8 @@ name: library-gen
 description: >
   HI-TECH gen/ runtime checked under z88dk-ticks: multiply, signed
   divide, memcpy, memcmp, strtok, calloc, malloc, qsort, ctype,
-  atoi, index, and rindex. labs, memmove, memchr, and strerror are
-  still absent. Use when reviewing or editing gen/*.AS or gen/*.C,
+  atoi, index, rindex, and labs. memmove, memchr, and strerror
+  are still absent. Use when reviewing or editing gen/*.AS or gen/*.C,
   or when a program miscomputes *, /, strings, or malloc. /library-gen
 ---
 
@@ -45,7 +45,7 @@ The header comment says `index` is `strchr` and `rindex` is `strrchr`. A failed 
 
 These were read and match their comments: `strcpy`, `strcat`, `strlen` (pop arguments, push them back, do not touch IX); `strncpy` pads by re-reading the NUL; `strncat` copies at most `n` and always writes a NUL; `strcmp` compares with `cp`, so bytes are unsigned; `STRICMP.AS` exports `_strcasecmp` only (the header macro `stricmp` matches) and folds A–Z only.
 
-`memmove`, `memchr`, `strerror`, `labs` are declared and are not in `dist/LIBC.LIB`. The commented-out names (`strcoll`, `strcspn`, `strpbrk`, `strspn`) stay commented out. Do not invent bodies unless that is the task.
+`memmove`, `memchr`, and `strerror` are declared and are not in `dist/LIBC.LIB`. The commented-out names (`strcoll`, `strcspn`, `strpbrk`, `strspn`) stay commented out. Do not invent bodies unless that is the task.
 
 ## Memory
 
@@ -71,7 +71,7 @@ These were read and match their comments: `strcpy`, `strcat`, `strlen` (pop argu
 
 `gen/LONGJMP.AS` with `jmp_buf` of `int[4]` saves SP, IX, the return address, and IY. A zero value returns 1. It does not save the alternate set. Which CPU register holds the single `register` variable was not confirmed; if it is not IX or IY, `longjmp` drops it.
 
-`gen/ABS.AS` leaves `abs(INT_MIN)` negative. Undefined; do not "fix" it into a wider type.
+`gen/ABS.AS` leaves `abs(INT_MIN)` negative. Undefined; do not "fix" it into a wider type. `_labs` is the same negation on a 32-bit HLDE value (high word in HL, low word in DE). `labs(LONG_MIN)` stays negative. A program that called `labs` used to fail the link (`undefined symbol: _labs`). After `libr r` it returned 42: `0`, `45`, `-45`, and `-1` were right, `LONG_MIN` stayed negative, and `abs` still returned 3.
 
 ## Rebuild
 

@@ -1973,3 +1973,4 @@ repair to this list.
 14. 2026-11-30. FLT_EPSILON and DBL_EPSILON are 1.19209290e-07.
 15. 2026-11-30. atoi and atol skip every isspace character.
 16. 2026-11-30. index and rindex find the terminator the way strchr and strrchr do.
+17. 2026-11-30. labs returns the absolute value of a long.
