@@ -11,7 +11,7 @@ description: >
 
 # Library — `gen/`
 
-This is the code generator's runtime. Names and register contracts are in `compiler-hitech`. Multiply, signed divide, `memcpy`, `memcmp`, `strtok`, `realloc`, `free`, `calloc`, `malloc`, `qsort`, and `ctype` were executed with z88dk-ticks. `atoi` and `longjmp` were read from the sources. The library exports the symbols.
+This is the code generator's runtime. Names and register contracts are in `compiler-hitech`. Multiply, signed divide, `memcpy`, `memcmp`, `strtok`, `realloc`, `free`, `calloc`, `malloc`, `qsort`, `ctype`, and `atoi` were executed with z88dk-ticks. `longjmp` was read from the source. The library exports the symbols.
 
 ## 16-bit multiply — checked, not a defect
 
@@ -68,7 +68,7 @@ These were read and match their comments: `strcpy`, `strcat`, `strlen` (pop argu
 
 `gen/QSORT.C` keeps Wirth's sort. `i`, `j`, `l`, `r`, and the explicit stack are unsigned. `nel < 2` returns immediately, so `nel - 1` does not wrap. The pivot index is `i + (j - i) / 2`. An empty side is stacked without a wrapped width. After a swap at index 0, `j` is not decremented. `s` stays a signed `int`. The 800-byte `xbuf` is unchanged. A failed `malloc` still returns without sorting. The old signed `(i + j) / 2` walked off the array: a 16000-byte sort returned 42 in 525877085 T-states, and a 16416-byte sort on that library did not return within 2000000000 T-states. The same 16416-byte program after `libr r` returned 42 in 537811954 T-states. That run also sorted 6 bytes and called `qsort` with `nel` of 0 and 1.
 
-`gen/ATOI.AS` skips only space and tab, not the rest of `isspace`. No overflow check.
+`gen/ATOI.AS` skips a leading byte when bit 3 (`_S`) of `(_ctype_+1)[byte]` is set: space, tab, LF, VT, FF, and CR. HL is the accumulator, so it is cleared after that lookup. The sign and the digit loop are unchanged. `gen/ATOL.C` tests `(_ctype_+1)[(unsigned char)*s] & _S`. The old bodies skipped only space and tab, so `atoi("\n123")` returned 0 (ticks status 4). The same program after `libr r` returned 42. No overflow check.
 
 `gen/CTYPE_.C` is 257 bytes: a leading 0 for `EOF`, then 0..255. Bytes 128..255 are `_C` only. `_S` is set on tab, LF, VT, FF, CR, and space. `_B` (0x80) is set on space only. `isprint` tests `_B` instead of `_S`, so space and the graphic characters are printable and the space controls are not. `isspace` still tests `_S`. `isgraph` includes neither `_S` nor `_B`. The old `isprint` included `_S`, so a newline and a tab were printable (ticks status 4). The same program after `libr r` returned 42.
 

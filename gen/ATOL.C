@@ -7,7 +7,7 @@ register char *	s;
 	long	a;
 	unsigned char	sign;
 
-	while(*s == ' ' || *s == '\t')
+	while((_ctype_+1)[(unsigned char)*s] & _S)
 		s++;
 	a = 0;
 	sign = 0;
