@@ -117,6 +117,8 @@ char *ap;
 {
 	register struct store *p;
 
+	if(ap == NULL)
+		return;
 	p = ((struct store *)ap)-1;
 	ASSERT(p>allocs[1].ptr&&p<=alloct);
 	ASSERT(allock());
