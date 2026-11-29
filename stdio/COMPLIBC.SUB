@@ -104,6 +104,7 @@ c
 <max.as \
 <memcmp.c \
 <memcpy.c \
+<memmove.as \
 <memset.c \
 <mktime.c \
 <open.c \

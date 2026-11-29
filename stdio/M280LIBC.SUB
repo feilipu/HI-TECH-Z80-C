@@ -79,6 +79,7 @@ libr
 <fakecpcln.obj	\
 <sys_err.obj	\
 <memcpy.obj	\
+<memmove.obj	\
 <memcmp.obj	\
 <memset.obj	\
 <strftime.obj	\

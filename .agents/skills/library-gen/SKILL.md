@@ -3,14 +3,14 @@ name: library-gen
 description: >
   HI-TECH gen/ runtime checked under z88dk-ticks: multiply, signed
   divide, memcpy, memcmp, strtok, calloc, malloc, qsort, ctype,
-  atoi, index, rindex, and labs. memmove, memchr, and strerror
+  atoi, index, rindex, labs, and memmove. memchr and strerror
   are still absent. Use when reviewing or editing gen/*.AS or gen/*.C,
   or when a program miscomputes *, /, strings, or malloc. /library-gen
 ---
 
 # Library — `gen/`
 
-This is the code generator's runtime. Names and register contracts are in `compiler-hitech`. Multiply, signed divide, `memcpy`, `memcmp`, `strtok`, `realloc`, `free`, `calloc`, `malloc`, `qsort`, `ctype`, and `atoi` were executed with z88dk-ticks. `longjmp` was read from the source. The library exports the symbols.
+This is the code generator's runtime. Names and register contracts are in `compiler-hitech`. Multiply, signed divide, `memcpy`, `memcmp`, `memmove`, `strtok`, `realloc`, `free`, `calloc`, `malloc`, `qsort`, `ctype`, and `atoi` were executed with z88dk-ticks. `longjmp` was read from the source. The library exports the symbols.
 
 ## 16-bit multiply — checked, not a defect
 
@@ -45,7 +45,7 @@ The header comment says `index` is `strchr` and `rindex` is `strrchr`. A failed 
 
 These were read and match their comments: `strcpy`, `strcat`, `strlen` (pop arguments, push them back, do not touch IX); `strncpy` pads by re-reading the NUL; `strncat` copies at most `n` and always writes a NUL; `strcmp` compares with `cp`, so bytes are unsigned; `STRICMP.AS` exports `_strcasecmp` only (the header macro `stricmp` matches) and folds A–Z only.
 
-`memmove`, `memchr`, and `strerror` are declared and are not in `dist/LIBC.LIB`. The commented-out names (`strcoll`, `strcspn`, `strpbrk`, `strspn`) stay commented out. Do not invent bodies unless that is the task.
+`memchr` and `strerror` are declared and are not in `dist/LIBC.LIB`. The commented-out names (`strcoll`, `strcspn`, `strpbrk`, `strspn`) stay commented out. Do not invent bodies unless that is the task.
 
 ## Memory
 
@@ -58,6 +58,8 @@ These were read and match their comments: `strcpy`, `strcat`, `strlen` (pop argu
 `gen/MALLOC.C` is V7 circular first-fit. `struct store` is 3 bytes. `malloc(0)` wraps the rounding formula to 3 and can return a block; C89 allows that. A request with `nw >= 65531` used to wrap that expression and return a tiny block (ticks status 4). `malloc` now returns NULL when `nw != 0` and `nw + sizeof(struct store) * 2 - 1` wraps. The same program after `libr r` returned 42: that call was NULL, `malloc(8)` stored a byte, and `malloc(0)` was still non-NULL. The arena is unchanged. `free(NULL)` returns without writing. The old body cleared the flag of the header at `NULL - 1`, which is the byte at `0xFFFF` (ticks status 4). The same program after `libr r` returned 42, and a following `malloc` still stored a byte. `realloc(NULL, n)` is `malloc(n)`. A grow allocates the new block before freeing the old one, so a failed `malloc` leaves the old block busy. The old body freed first: with the heap full, `realloc` of 64 bytes to 20000 returned NULL and the next `malloc(64)` was handed that same pointer (ticks status 4). The same program after `libr r` returned 42. A null pointer, a grow from 32 to 64, and the failed grow were all in that run. `static temp` is documented as "coroutines assume no auto": `malloc` is not re-entrant. The old overlap store `q[q+ns-xp] = allocx` went away with the free-first path. `allocx` is still written when a block is split.
 
 `gen/BMOVE.AS` is `ldir` (`cpu-z80`). `calloc` uses it in the safe direction.
+
+`gen/MEMMOVE.AS` returns the original destination. A zero count copies nothing. `ldir` runs when the destination is at or below the source. `lddr` runs when the destination is above the source. `memcpy` overlap stays undefined. A program that called `memmove` used to fail the link (`undefined symbol: _memmove`). The same program after `libr r` returned 42: an upward overlap, a downward overlap, a zero count, one non-overlapping byte, and a copy onto itself. The name is on the `gen/` and `stdio/` library lists beside `memcpy`.
 
 `gen/MEMSET.C` matches `void *memset(void *, int, size_t)` and returns the pointer. Do not restore the old `(p, n, c)` order.
 

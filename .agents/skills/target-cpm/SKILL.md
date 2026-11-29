@@ -14,13 +14,13 @@ Programs load at `0100h`. `cpm/ZCRTCPM.AS` pads with `defs 100h` at the start of
 
 File size: CP/M 2 records are 128 bytes and the last record's unused count is the low byte of the random-record field. Exact-size mode is selected at startup (`library-cpm`): `__exact` is `'C'` on CP/M 2 and `'D'` on CP/M Plus. Do not recompute a file length as `records * 128` and ignore that byte.
 
-`msx2dist/` is an MSX-DOS port. It has routines this tree's headers declare and this CP/M library does not (`memmove`, `memchr`). Do not cite it as the CP/M implementation. `z280dist/` is the Z280 compiler and its `OPTIMH.C`. `huff/*.HUF` are archives, not the sources; the sources are `cpm/`, `gen/`, `float/`, and `stdio/`.
+`msx2dist/` is an MSX-DOS port. It has routines this tree's headers declare and this CP/M library does not (`memchr`). Do not cite it as the CP/M implementation. `z280dist/` is the Z280 compiler and its `OPTIMH.C`. `huff/*.HUF` are archives, not the sources; the sources are `cpm/`, `gen/`, `float/`, and `stdio/`.
 
 ## What a link of `dist/LIBC.LIB` provides
 
 Present, and wrong: see `library-gen` and `library-stdio`. `lmul` and `adiv` were executed and match their contracts.
 
-Absent from `dist/LIBC.LIB`: `memmove`, `memchr`, `strerror`, `system`, `fdopen`. The declaration list and the `LONG_MIN` spelling live in `dialect-kr`. Commented-out string functions stay out. `labs` is in `gen/ABS.AS`.
+Absent from `dist/LIBC.LIB`: `memchr`, `strerror`, `system`, `fdopen`. The declaration list and the `LONG_MIN` spelling live in `dialect-kr`. Commented-out string functions stay out. `labs` is in `gen/ABS.AS`.
 
 ## Rebuild
 
