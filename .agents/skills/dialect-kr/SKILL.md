@@ -61,6 +61,7 @@ These are C89 or later names the headers declare and the CP/M build does not pro
 | `stdio.h` | `fdopen` adopts an `open` descriptor. `clearerr`, `vfprintf`, `vsprintf`, `fgetpos`, `fsetpos`, `tmpfile`, and `tmpnam` are in the library. `rename` is declared here; the body is `cpm/RENAME.C` |
 | `stdint.h` | `intptr_t` is `unsigned short`. That header is a later graft. Do not treat it as K&R |
 | `limits.h` | `LONG_MIN` is spelled `-2147483648`. The positive literal can overflow a signed long. Not confirmed as a miscompile. If it is ever rewritten, use `(-2147483647L-1)` |
+| `locale.h` | `setlocale` and `localeconv` are the C locale only (`library-gen`). No other locale |
 
 `string.h` says `index` and `strchr` are the same, and `rindex` and `strrchr` are the same. They are (`library-gen`). A failed search returns NULL. A search for 0 finds the terminator.
 

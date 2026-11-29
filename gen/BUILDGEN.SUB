@@ -8,7 +8,7 @@ c
 <ctype.c ctype_.c frelop.as getsp.as div.c cldiv.c bsearch.c idiv.as imul.as \
 <index.as inout.as iregset.as isalpha.as isdigit.as \
 <islower.as isspace.as isupper.as ladd.as land.as ldiv.as \
-<linc.as llrsh.as lmul.as longjmp.as lor.as lrelop.as \
+<linc.as llrsh.as lmul.as locale.c longjmp.as lor.as lrelop.as \
 <lsub.as lxor.as malloc.c max.as memcmp.c memchr.c memcpy.c memmove.as \
 <memset.c pnum.c qsort.c rand.c rcsv.as \
 <rindex.as sbrk.as shar.as shll.as shlr.as strcat.as \

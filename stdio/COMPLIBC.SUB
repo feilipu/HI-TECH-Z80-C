@@ -99,6 +99,7 @@ c
 <linc.as \
 <llrsh.as \
 <lmul.as \
+<locale.c \
 <longjmp.as \
 <lor.as \
 <lrelop.as \

@@ -167,6 +167,7 @@ libr
 <longjmp.obj	\
 <lor.obj	\
 <brelop.obj	\
+<locale.obj	\
 <wrelop.obj	\
 <lrelop.obj	\
 <frelop.obj	\

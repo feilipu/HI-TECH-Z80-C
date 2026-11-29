@@ -105,6 +105,7 @@ c280
 <e:linc.as \
 <e:llrsh.as \
 <e:lmul.as \
+<e:locale.c \
 <e:longjmp.as \
 <e:lor.as \
 <e:lrelop.as \
