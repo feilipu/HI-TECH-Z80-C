@@ -18,7 +18,7 @@ File size: CP/M 2 records are 128 bytes and the last record's unused count is th
 
 ## What a link of `dist/LIBC.LIB` provides
 
-Present, and wrong: see `library-gen` and `library-stdio`. In particular `_strtok` is the 4-argument copy. `lmul` and `adiv` were executed and match their contracts.
+Present, and wrong: see `library-gen` and `library-stdio`. `lmul` and `adiv` were executed and match their contracts.
 
 Absent from `dist/LIBC.LIB`: `memmove`, `memchr`, `strerror`, `labs`, `system`, `fdopen`. The declaration list and the `LONG_MIN` spelling live in `dialect-kr`. Commented-out string functions stay out.
 

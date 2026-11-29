@@ -1,16 +1,16 @@
 ---
 name: library-gen
 description: >
-  Confirmed faults in the HI-TECH gen/ runtime: strtok, index versus
-  strchr, malloc, qsort. Multiply, signed divide, memcpy, and memcmp
-  were checked under z88dk-ticks. Use when reviewing or editing
+  Confirmed faults in the HI-TECH gen/ runtime: index versus
+  strchr, malloc, qsort. Multiply, signed divide, memcpy, memcmp,
+  and strtok were checked under z88dk-ticks. Use when reviewing or editing
   gen/*.AS or gen/*.C, or when a program miscomputes *, /, strings,
   or malloc. /library-gen
 ---
 
 # Library — `gen/`
 
-This is the code generator's runtime. Names and register contracts are in `compiler-hitech`. Multiply, signed divide, and `memcpy` were executed with z88dk-ticks. The other entries were read from the sources. The library exports the symbols.
+This is the code generator's runtime. Names and register contracts are in `compiler-hitech`. Multiply, signed divide, `memcpy`, `memcmp`, and `strtok` were executed with z88dk-ticks. The other entries were read from the sources. The library exports the symbols.
 
 ## 16-bit multiply — checked, not a defect
 
@@ -43,7 +43,7 @@ A ticks trace matched toward-zero results for 10/3, 10/-3, -10/3, -10/-3, 100/7,
 
 The header comment says `index` is `strchr` and `rindex` is `strrchr`. The v3.09-4 README says a failed search returns the ending NUL. Neither is what the code does. `strchr` does not export `_index`; they are separate modules.
 
-`gen/STRTOK.C` is not C89 `strtok`. The body is `strtok(s, tok, toklen, brk)`: copy from `s` into `tok` until a break character, always write a NUL, return a pointer into `s` past the copied text. No static resume pointer. `s == NULL` dereferences NULL. `toklen == 0` still writes a NUL at `tok`. It does not skip leading delimiters. The header declares two arguments. The symbol `_strtok` is in `dist/LIBC.LIB`.
+`gen/STRTOK.C` is C89 `strtok`. The first call passes the string. A later call with a null pointer resumes after the token just returned. Leading delimiters are skipped and the token is terminated in place. An empty delimiter string makes the rest of the string one token. The resume pointer is `static`, and the CRT clears BSS. The old body took four arguments, copied into a caller buffer, and returned the remainder of the source. A two-argument program linked with that module returned ticks status 3. The same program linked after `libr r` returned 42. The old copier remains in the file as `tokscan`. `dist/STRING.H` does not declare it.
 
 These were read and match their comments: `strcpy`, `strcat`, `strlen` (pop arguments, push them back, do not touch IX); `strncpy` pads by re-reading the NUL; `strncat` copies at most `n` and always writes a NUL; `strcmp` compares with `cp`, so bytes are unsigned; `STRICMP.AS` exports `_strcasecmp` only (the header macro `stricmp` matches) and folds A–Z only.
 
