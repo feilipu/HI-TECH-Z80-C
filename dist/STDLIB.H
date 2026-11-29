@@ -37,5 +37,18 @@ typedef int (*__qsort_compf)(void *, void *);  /* workaround compiler bug */
 extern void	 qsort(void *, size_t, size_t, __qsort_compf);
 extern int	 abs(int);
 extern long	 labs(long);
+typedef struct {
+	int	quot;
+	int	rem;
+} div_t;
+typedef struct {
+	long	quot;
+	long	rem;
+} ldiv_t;
+extern div_t	 div(int, int);
+extern ldiv_t	 ldiv(long, long);
+typedef int (*__bsrch_cmpf)(void *, void *);	/* workaround compiler bug */
+extern void	*bsearch(void *, void *, size_t, size_t, __bsrch_cmpf);
+extern int	 atexit(void (*)(void));
 
 #endif

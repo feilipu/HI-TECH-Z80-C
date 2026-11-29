@@ -5,7 +5,7 @@ libr
 <aslmul.obj aslor.obj aslr.obj aslsub.obj aslxor.obj \
 <asmod.obj asmul.obj atoi.obj atol.obj bitfield.obj \
 <blkclr.obj blkcpy.obj bmove.obj brelop.obj calloc.obj csv.obj \
-<ctype.obj ctype_.obj frelop.obj getsp.obj idiv.obj imul.obj \
+<ctype.obj ctype_.obj frelop.obj getsp.obj div.obj cldiv.obj bsearch.obj idiv.obj imul.obj \
 <index.obj inout.obj iregset.obj isalpha.obj isdigit.obj \
 <islower.obj isspace.obj isupper.obj ladd.obj land.obj ldiv.obj \
 <linc.obj llrsh.obj lmul.obj longjmp.obj lor.obj lrelop.obj \

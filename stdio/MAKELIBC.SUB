@@ -111,6 +111,9 @@ libr
 <qsort.obj	\
 <malloc.obj	\
 <max.obj  	\
+<div.obj	\
+<cldiv.obj	\
+<bsearch.obj	\
 <idiv.obj 	\
 <pnum.obj 	\
 <ldiv.obj 	\

@@ -30,6 +30,8 @@ A ticks trace matched toward-zero results for 10/3, 10/-3, -10/3, -10/-3, 100/7,
 
 32-bit `gen/LDIV.AS` saves the xor of the signs with `ex af,af'`. It uses `exx`. Divide by zero returns 0. `LONG_MIN / -1` and `INT_MIN / -1` wrap. Those are undefined.
 
+C89 `div` and `ldiv` are `gen/DIV.C` and `gen/CLDIV.C`. They use the compiler's `/` and `%`, so the quotient is toward zero and the remainder keeps the dividend's sign. The C symbol is `_ldiv`. It does not replace the unsigned helper `ldiv` in `gen/IDIV.AS` or the 32-bit helpers in `gen/LDIV.AS`. `gen/BSEARCH.C` is binary search over the caller's array. A program that called the three used to fail the link (`_div`, `_ldiv`, `_bsearch`). The linker does not walk backward for a helper the program itself did not name, so `div` is ahead of `idiv`, `cldiv` is ahead of the assembly `ldiv`, and `bsearch` is ahead of `imul`. After that order the same program returned 42: `10/3`, `-10/3`, `10/-3`, `-10/-3`, and `100000/-7`.
+
 ## Strings
 
 `dist/STRING.H` is the contract callers were given. Behavior below is the `.AS` / `.C`.

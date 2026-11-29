@@ -57,7 +57,7 @@ These are C89 or later names the headers declare and the CP/M build does not pro
 | Header | Declared, not in the CP/M link |
 |--------|--------------------------------|
 | `string.h` | `memmove`, `memchr`, `strerror`, `strcoll`, `strcspn`, `strpbrk`, `strspn`, and `strxfrm` are in the CP/M library (`library-gen`) |
-| `stdlib.h` | `system`. There is no C89 `div` / `ldiv`. The helper `ldiv` in `gen/IDIV.AS` is unsigned 16-bit divide. `labs` is in `gen/ABS.AS` |
+| `stdlib.h` | `system`. C89 `div`, `ldiv`, `bsearch`, and `atexit` are in the library. The helper `ldiv` in `gen/IDIV.AS` is still unsigned 16-bit divide and has no underscore |
 | `stdio.h` | `fdopen` |
 | `stdint.h` | `intptr_t` is `unsigned short`. That header is a later graft. Do not treat it as K&R |
 | `limits.h` | `LONG_MIN` is spelled `-2147483648`. The positive literal can overflow a signed long. Not confirmed as a miscompile. If it is ever rewritten, use `(-2147483647L-1)` |

@@ -5,7 +5,7 @@ c
 <aslmul.as aslor.as aslr.as aslsub.as aslxor.as \
 <asmod.as asmul.as atoi.as atol.c bitfield.as \
 <blkclr.as blkcpy.c bmove.as brelop.as calloc.c csv.as \
-<ctype.c ctype_.c frelop.as getsp.as idiv.as imul.as \
+<ctype.c ctype_.c frelop.as getsp.as div.c cldiv.c bsearch.c idiv.as imul.as \
 <index.as inout.as iregset.as isalpha.as isdigit.as \
 <islower.as isspace.as isupper.as ladd.as land.as ldiv.as \
 <linc.as llrsh.as lmul.as longjmp.as lor.as lrelop.as \

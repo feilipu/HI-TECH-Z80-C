@@ -22,7 +22,7 @@ Present, and wrong: see `library-gen` and `library-stdio`. `lmul` and `adiv` wer
 
 Absent from `dist/LIBC.LIB`: `system`, `fdopen`. The declaration list and the `LONG_MIN` spelling live in `dialect-kr`. `labs`, `memchr`, `strerror`, and the C-locale `strcoll` / span functions are in the library (`library-gen`).
 
-The linker scans a library once. A module that calls another library function has to appear earlier than that function. `strcoll` calls `strcmp`, so `strcoll` is ahead of `strcmp`.
+The linker scans a library once. A module that calls another library function has to appear earlier than that function, unless the program already named the callee. `strcoll` is ahead of `strcmp`. `div` is ahead of `idiv`, `cldiv` is ahead of the assembly `ldiv`, and `bsearch` is ahead of `imul`. Moving an existing module is `libr x` to extract it, `libr d` to drop it, then `libr r` of that same object. The tail stayed `0x1A` when the object was the one just extracted.
 
 ## Rebuild
 

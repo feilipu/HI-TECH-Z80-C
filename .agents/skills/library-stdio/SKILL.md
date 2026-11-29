@@ -16,6 +16,8 @@ On the Z80, `dist/STDIO.H` sets `BUFSIZ` to 512 and `_NFILE` to 8. `_iob` is tha
 
 ## Confirmed
 
+`stdio/EXIT.C` runs the `atexit` list in reverse, then `_cleanup`, then `__exit`. The list holds 32 functions. A 33rd `atexit` returns non-zero. The old `exit` called `_cleanup` only. A program that registered two handlers and returned 4 came back as 42: the later handler ran first. `atexit` is in this file so the list stays next to `exit`.
+
 `stdio/GETS.C`, `gets`: calls `fgets(s, -1, stdin)` and strips the last character only when it is a newline. A line that ends at EOF keeps its last data character. Immediate EOF returns NULL. The old body always wrote `s[strlen(s)-1] = 0`. A 128-byte file of `A` with no newline returned ticks status 4. The same program after `libr r` returned 42, and a newline-terminated line still came back without the newline. The existence of `gets` is not the bug.
 
 `fgets(s, 1, f)` stores a NUL and returns `s`. The old body decremented `n` to 0, skipped the loop, and returned NULL because nothing was stored (ticks status 4). The same program after `libr r` returned 42: the buffer was empty, the following `fgets` still read the line, and an immediate EOF still returned NULL. The `--n` guard still stops a write past the buffer. A count below 1 is unchanged.

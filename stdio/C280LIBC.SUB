@@ -83,6 +83,9 @@ c280
 <e:getsp.as \
 <e:getuid.as \
 <e:getw.c \
+<e:div.c \
+<e:cldiv.c \
+<e:bsearch.c \
 <e:idiv.as \
 <e:imul.as \
 <e:index.as \
