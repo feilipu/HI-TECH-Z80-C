@@ -39,6 +39,10 @@ CP/M version is BDOS function 12. MP/M (`H == 1`) and CP/M 2.2 (`L < 30h`) skip 
 
 On CP/M Plus, A = 0xFF with an extended error in B is not a universal error. Function 25 (login vector) and function 31 (DPB address) can return 0xFF in A legally. The body of the errno path was not line-audited; the header comment is the contract above. Password support stays off unless `PWDREC` is enabled and the module is rebuilt.
 
+## Time
+
+`cpm/TIME.C` reads the CP/M date with BDOS function `CPMGDAT` and converts it through `convtime`. `clock` is in that file. CP/M has no processor-time counter, so `clock` returns `(clock_t)-1`. `CLOCKS_PER_SEC` is 1. `difftime` is in `float/DIFFTIME.C` (`library-float`) because it calls `altof`.
+
 ## Signals
 
 `cpm/SIGNAL.C`: only `SIGINT` is accepted. Any other signal returns `(signal_t)-1`. `SIG_DFL` exits with `-SIGINT`. `SIG_IGN` returns. `_sigchk` polls BDOS console status and runs only from `cpm/READ.C` and `cpm/WRITE.C`. It is not an asynchronous interrupt. `signal_t` is `void *`. `NSIG` is 1 outside `#ifdef unix`.

@@ -1980,3 +1980,4 @@ repair to this list.
 21. 2026-11-30. div and ldiv divide toward zero. bsearch and atexit are in the library.
 22. 2026-11-30. strtol, strtoul, and strtod clamp on overflow. strtod is in LIBF.
 23. 2026-11-30. clearerr, fdopen, vfprintf, vsprintf, fgetpos, and tmpfile.
+24. 2026-11-30. clock returns -1. difftime returns the difference as a double.

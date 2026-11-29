@@ -28,4 +28,6 @@ Under `#if z80` in `dist/FLOAT.H`, `FLT_EPSILON` and `DBL_EPSILON` are `1.192092
 
 `float/ATOF.C` `atof` skips with `isspace` and does not accept a leading `+`. Values 128..255 are `_C` only, so `isspace` is false for them (`library-gen`). The exponent is a `short`; a huge exponent overflows it, and the scale loop can run for a long time. Repeated `* 10` in a 24-bit mantissa loses digits. No digit string returns 0. `strtod` is in the same file. It accepts `+`, and it does not consume an exponent marker that has no digits. No digits returns 0 and leaves `endptr` on the original pointer. It does not set `errno`. There is no `HUGE_VAL`. The `atof` body was not rewritten.
 
+`float/DIFFTIME.C` is `difftime`. It returns `(double)(t1 - t0)`, which calls `altof` in `float/LTOF.AS`. `-LF` is scanned before `LIBC`, so this module is in `LIBF` and ahead of `ltof`. `clock` stays in `LIBC` and does not need `-LF`.
+
 `math.h` declares `sin`, `cos`, `tan`, `log`, `pow`, `exp`, and the rest. Those files were not audited. Do not claim they set `errno`.
