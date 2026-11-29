@@ -2,9 +2,9 @@
 name: library-gen
 description: >
   Confirmed faults in the HI-TECH gen/ runtime: index versus
-  strchr, and isprint on the space controls. Multiply, signed
-  divide, memcpy, memcmp, strtok, calloc, malloc, and qsort were
-  checked under z88dk-ticks. Use when reviewing or editing
+  strchr. Multiply, signed divide, memcpy, memcmp, strtok,
+  calloc, malloc, qsort, and ctype were checked under
+  z88dk-ticks. Use when reviewing or editing
   gen/*.AS or gen/*.C, or when a program miscomputes *, /, strings,
   or malloc. /library-gen
 ---
@@ -70,7 +70,7 @@ These were read and match their comments: `strcpy`, `strcat`, `strlen` (pop argu
 
 `gen/ATOI.AS` skips only space and tab, not the rest of `isspace`. No overflow check.
 
-`gen/CTYPE_.C` is 257 bytes: a leading 0 for `EOF`, then 0..255. Bytes 128..255 are `_C` only. The old table stopped at 127. An int in 128..255 read past it (ticks status 4). The same program after `libr r` returned 42, and the EOF slot was still 0. `_S` is set on tab, LF, VT, FF, CR, and space, and `isprint` includes `_S`, so `isprint('\n')` and `isprint('\t')` are true. `isgraph` does not include `_S`.
+`gen/CTYPE_.C` is 257 bytes: a leading 0 for `EOF`, then 0..255. Bytes 128..255 are `_C` only. `_S` is set on tab, LF, VT, FF, CR, and space. `_B` (0x80) is set on space only. `isprint` tests `_B` instead of `_S`, so space and the graphic characters are printable and the space controls are not. `isspace` still tests `_S`. `isgraph` includes neither `_S` nor `_B`. The old `isprint` included `_S`, so a newline and a tab were printable (ticks status 4). The same program after `libr r` returned 42.
 
 `gen/LONGJMP.AS` with `jmp_buf` of `int[4]` saves SP, IX, the return address, and IY. A zero value returns 1. It does not save the alternate set. Which CPU register holds the single `register` variable was not confirmed; if it is not IX or IY, `longjmp` drops it.
 
