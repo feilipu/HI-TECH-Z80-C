@@ -50,7 +50,7 @@ typedef void * va_list[1];
 #define va_arg(ap, type)    (*(*(type **)ap)++)
 ```
 
-`va_arg` steps by `sizeof(type)`, not by the slot size. Callers must pass the promoted type (`int`, not `char`). `va_start` uses `sizeof` of the last named parameter as declared. If that parameter is a `char`, the step is 1 byte and the next argument is misaligned. The last named parameter before `...` must be an `int`-sized object or larger.
+`va_arg` steps by `sizeof(type)`, not by the slot size. Callers must pass the promoted type (`int`, not `char`). `va_start` steps by `sizeof` of the last named parameter, and rounds a smaller size up to `sizeof(int)`. A `char` parameter has `sizeof` 1 and used to read the next argument one byte early (a program returned 34). A `long` and a pointer were already the right width. The rounded step returned 42 for a `char`, a `short`, an `int`, a `long`, and a pointer, in both a K&R definition and a prototype with `...`.
 
 ## Headers that over-claim
 
