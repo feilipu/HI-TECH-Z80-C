@@ -1,0 +1,70 @@
+---
+name: dialect-kr
+description: >
+  K&R dialect rules for HI-TECH Z80 C v3.09. What is not a bug: implicit int,
+  old-style definitions, signed char, 16-bit int, float the same as double.
+  Use when reviewing, porting, or editing .C or headers in this tree, or when
+  deciding whether a finding is K&R, a C89 gap, or a real fault. /dialect-kr
+---
+
+# Dialect — K&R as this compiler speaks it
+
+Audit standard: K&R (1st edition, 1978) plus the ANSI surface this tree actually ships. C89 is the checklist for headers that claim an ANSI function. It is not a license to rewrite bodies.
+
+## Types (do not "fix")
+
+| Type | This compiler |
+|------|----------------|
+| `char` | signed. `CHAR_MAX` 127, `CHAR_MIN` -128 (`dist/LIMITS.H`) |
+| `short`, `int` | 16-bit. `INT_MIN` -32768 |
+| `long` | 32-bit |
+| `float`, `double`, `long double` | one 32-bit format. See `library-float` |
+| pointer | 16-bit. Far pointers do not exist |
+| `size_t` | `unsigned` (16-bit) |
+| `ptrdiff_t` | `int`. A difference outside -32768..32767 does not fit |
+| `NULL` | `((void *)0)` in the shipped headers |
+
+`sizeof(char) == 1`. Struct layout is not padded to make `struct store` in `malloc` 3 bytes (`85 * sizeof` is documented as 255). Do not insert padding.
+
+## Not defects
+
+- A `.C` file with `f(a, b) int a; char *b; { }` and no prototype.
+- Implicit `int` return.
+- `register` on one variable. The compiler has a single register variable (`dist/HITECH.H`).
+- Assignment used as a condition.
+- `gets`. It is in K&R and in C89. The bug is the implementation, not the name (`library-stdio`).
+- No `const` on a K&R body. The headers that claim ANSI string functions should have `const`. The bodies need not.
+- A shift count greater than or equal to the width. C leaves it undefined. These helpers clamp (`shll` to 16, `allsh` to 32) and return a defined value. Leave that.
+
+## Integer promotions and the stack
+
+Every stack argument is at least one `int` (2 bytes). A `char` or `short` parameter is widened. The code generator pushes the rightmost argument first, so argument 0 sits nearest the return address.
+
+`dist/STDARG.H`:
+
+```c
+typedef void * va_list[1];
+#define va_start(ap, parmn) *ap = (char *)&parmn + sizeof parmn
+#define va_arg(ap, type)    (*(*(type **)ap)++)
+```
+
+`va_arg` steps by `sizeof(type)`, not by the slot size. Callers must pass the promoted type (`int`, not `char`). `va_start` uses `sizeof` of the last named parameter as declared. If that parameter is a `char`, the step is 1 byte and the next argument is misaligned. The last named parameter before `...` must be an `int`-sized object or larger.
+
+## Headers that over-claim
+
+These are C89 or later names the headers declare and the CP/M build does not provide. Do not invent bodies unless the task is to add them. Owners: `library-gen`, `library-stdio`, `target-cpm`.
+
+| Header | Declared, not in the CP/M link |
+|--------|--------------------------------|
+| `string.h` | `memmove`, `memchr`, `strerror`. `strcoll`, `strcspn`, `strpbrk`, `strspn` are already commented out |
+| `string.h` | `strtok` is declared with two arguments. The body has four. See `library-gen` |
+| `stdlib.h` | `system`, `labs`. There is no C89 `div` / `ldiv`. The helper `ldiv` in `gen/IDIV.AS` is unsigned 16-bit divide |
+| `stdio.h` | `fdopen` |
+| `stdint.h` | `intptr_t` is `unsigned short`. That header is a later graft. Do not treat it as K&R |
+| `limits.h` | `LONG_MIN` is spelled `-2147483648`. The positive literal can overflow a signed long. Not confirmed as a miscompile. If it is ever rewritten, use `(-2147483647L-1)` |
+
+`string.h` also says `index` and `strchr` are the same, and the README says a failed search returns the terminating NUL. The code does neither (`library-gen`).
+
+## ctype
+
+`(_ctype_+1)[c]` so `EOF` (-1) reads the leading 0 and every `is*` is false. The table covers 0..127 only. A value 128..255 reads off the end. Pass `unsigned char` values, and do not extend the table casually: every `is*` macro shares it (`library-gen`).
