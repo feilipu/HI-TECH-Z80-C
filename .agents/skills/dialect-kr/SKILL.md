@@ -26,6 +26,8 @@ Audit standard: K&R (1st edition, 1978) plus the ANSI surface this tree actually
 
 `sizeof(char) == 1`. Struct layout is not padded to make `struct store` in `malloc` 3 bytes (`85 * sizeof` is documented as 255). Do not insert padding.
 
+`offsetof` casts to `unsigned`. The old cast to `int` turned a member at 32768 into the long value -32768. `ptrdiff_t` stays `int`.
+
 ## Not defects
 
 - A `.C` file with `f(a, b) int a; char *b; { }` and no prototype.

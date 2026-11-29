@@ -10,7 +10,7 @@ description: >
 
 # Library — `stdio/`
 
-On the Z80, `dist/STDIO.H` sets `BUFSIZ` to 512 and `_NFILE` to 8. `_iob` is that many `FILE`s. `offsetof` in this header returns `int`.
+On the Z80, `dist/STDIO.H` sets `BUFSIZ` to 512 and `_NFILE` to 8. `_iob` is that many `FILE`s. `offsetof` casts to `unsigned`.
 
 `_IOMYBUF` set means the user owns `_base` and `fclose` must not free it. Clear means the library allocated it and `fclose` calls `_buffree`. `stdio/FCLOSE.C` and `stdio/SETBUF.C` agree. Do not invert the flag.
 

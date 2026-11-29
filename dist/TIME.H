@@ -24,7 +24,7 @@ struct tm {
 typedef int	ptrdiff_t;	/* result type of pointer difference */
 typedef unsigned size_t;	/* type yielded by sizeof */
 #define _STDDEF
-#define offsetof(ty, mem)	((int)&(((ty *)0)->mem))
+#define offsetof(ty, mem)	((unsigned)&(((ty *)0)->mem))
 #endif
 
 extern int	time_zone;	/* minutes WESTWARD of Greenwich */

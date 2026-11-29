@@ -23,7 +23,7 @@ The compiler passes (`CPP`, `P1`, `CGEN`, `OPTIM`, `ZAS`, `LINQ`) are binaries i
 | Class | Meaning | Example |
 |-------|---------|---------|
 | (a) | Wrong under K&R, or under the contract this code generator actually emits | none open in the checked runtime |
-| (b) | The shipped header promises C89, and the body does not | `offsetof` casts to `int` |
+| (b) | The shipped header promises C89, and the body does not | none open in the checked headers |
 | (c) | The header or README names a function and no body is linked | `system` |
 | (d) | Not a defect | Implicit `int`, old-style definitions, signed `char`, 16-bit `int`, `float` the same as `double`, `gets` existing, `_IOMYBUF` polarity |
 

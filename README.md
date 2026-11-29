@@ -1985,3 +1985,4 @@ repair to this list.
 26. 2026-11-30. setlocale accepts "C" and "". localeconv returns the C locale.
 27. 2026-11-30. printf %i and scanf %u. scanf %s reads a token longer than 255 characters.
 28. 2026-11-30. LONG_MIN is (-2147483647L - 1). The old spelling was 0.
+29. 2026-11-30. offsetof casts to unsigned. An offset of 32768 was -32768.
