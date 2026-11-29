@@ -7,7 +7,7 @@
 **
 **  tokscan is the previous four-argument copier: source, buffer, length,
 **  and break characters. It copies into the buffer and returns the remainder
-**  of the source. STRING.H does not declare it. Nothing in this tree calls it.
+**  of the source. STRING.H declares it. Nothing in this tree calls it.
 */
 
 #include <stddef.h>

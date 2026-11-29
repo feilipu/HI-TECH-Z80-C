@@ -486,8 +486,8 @@ strtok()
     The first call passes the string.  A later call with a null pointer
     resumes after the token just returned.  Leading delimiters are skipped
     and the token is terminated in place.  The March 2020 note described a
-    four-argument copier.  That body remains in the source as tokscan and
-    is not the library function.  See Library repairs, item 3.
+    four-argument copier.  That body remains available as tokscan().
+    See Library repairs, item 3.
 
 TIME.H
     Now includes a prototype for strftime() - see below.
@@ -1959,7 +1959,7 @@ repair to this list.
 
 1. 2026-11-30. memcpy returns the destination.
 2. 2026-11-30. memcmp compares bytes as unsigned char.
-3. 2026-11-30. strtok is the two-argument C89 function.
+3. 2026-11-30. strtok is the two-argument C89 function. tokscan keeps the old four-argument copier.
 4. 2026-11-30. gets strips a newline only.
 5. 2026-11-30. realloc allocates the new block first.
 6. 2026-11-30. free(NULL) does nothing.

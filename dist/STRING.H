@@ -36,6 +36,7 @@ extern void	*memchr(void *, int, size_t);
 /* extern size_t	 strspn(char *, char *); *//* missing */
 extern char	*strstr(char *, char *);
 extern char	*strtok(char *, char *);
+extern char	*tokscan(char *, char *, size_t, char *);
 extern void	*memset(void *, int, size_t);
 extern char	*strerror(int);
 extern size_t	 strlen(char *);
