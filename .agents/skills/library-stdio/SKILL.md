@@ -30,6 +30,20 @@ On the Z80, `dist/STDIO.H` sets `BUFSIZ` to 512 and `_NFILE` to 8. `_iob` is tha
 
 `_bufallo` / `_buffree` share a freelist of `BUFSIZ` unions. The buffer address is the union address, so the free cast lines up.
 
+## C89 names
+
+`clearerr` clears `_IOERR` and `_IOEOF`. `clrerr` and `clreof` still clear one flag each. Those two macros take a pointer: `clrerr(&f)` becomes `&f->_flag`, which is not the flag.
+
+`fdopen` is in `stdio/FOPEN.C`. It adopts the descriptor `open` or `creat` already stores in `_file`. It does not open, create, or truncate. A null return leaves that descriptor open. Append mode seeks to the end, the same as `freopen`.
+
+`vfprintf` is in `stdio/FPRINTF.C` and `vsprintf` is in `stdio/SPRINTF.C`. `va_start` stores the address of the first varying argument. The wrapper passes that pointer to `_doprnt`. `_doprnt` was not rewritten. Its return value is not a count; `vsprintf` returns the pointer difference, as `sprintf` does.
+
+`fgetpos` and `fsetpos` are in `stdio/FSEEK.C`. `fpos_t` is `long`. They call `ftell` and `fseek`.
+
+`tmpnam` builds `Tdddd.$$$` and returns the first name `open` cannot read. `TMP_MAX` is 25. `tmpfile` opens that name with `"w+b"` and `fclose` unlinks it. The name is kept in `stdio/FCLOSE.C`. `rename` was already `cpm/RENAME.C`. `stdio.h` now declares it.
+
+A program that called the missing names used to fail the link (`_fdopen`, `_tmpnam`, `_tmpfile`, `_fgetpos`, `_fsetpos`, `_vfprintf`, `_vsprintf`). `clearerr` was compiled as `_clearerr`. The same program after `libr r` returned 42.
+
 ## Not reviewed
 
-`DOPRNT.C` and `DOSCAN.C` (printf and scanf) were not line-audited. Do not claim they match C89, and do not invent a format bug without reading them.
+`DOPRNT.C` and `DOSCAN.C` (printf and scanf) were not line-audited. Do not claim they match C89, and do not invent a format bug without reading them. `_doprnt` keeps the destination `FILE` in a static. A printf that re-enters printf corrupts the outer call. That is historic.

@@ -44,6 +44,8 @@ extern	struct	_iobuf
 #define	FILE		struct _iobuf
 #endif	FILE
 
+typedef	long		fpos_t;
+
 #ifndef SEEK_SET
 #define SEEK_SET 0
 #define SEEK_CUR 1
@@ -71,6 +73,13 @@ extern	struct	_iobuf
 #endif	NULL
 
 #define	EOF		(-1)
+#define	L_tmpnam	13
+#define	TMP_MAX		25
+
+#include	<stdarg.h>
+
+extern int	 vfprintf(FILE *, char *, va_list);
+extern int	 vsprintf(char *, char *, va_list);
 
 #define	stdin		(&_iob[0])
 #define	stdout		(&_iob[1])
@@ -97,6 +106,7 @@ extern	struct	_iobuf
 #define	fileno(p)	((uchar)p->_file)
 #define	clrerr(p)	p->_flag &= ~_IOERR
 #define	clreof(p)	p->_flag &= ~_IOEOF
+#define	clearerr(p)	((p)->_flag &= ~(_IOERR|_IOEOF))
 
 extern int	 fclose(FILE *);
 extern int	 fflush(FILE *);
@@ -121,10 +131,15 @@ extern int	 scanf(char *, ...);
 extern int	 fscanf(FILE *, char *, ...);
 extern int	 sscanf(char *, char *, ...);
 extern int	 remove(char *);
+extern int	 rename(char *, char *);
 extern FILE	*fopen(char *, char *);
 extern FILE	*freopen(char *, char *, FILE *);
-extern FILE	*fdopen(int, char *);
+extern FILE	*fdopen(int, char *);	/* adopts an open() descriptor */
+extern FILE	*tmpfile(void);
+extern char	*tmpnam(char *);
 extern long	 ftell(FILE *);
+extern int	 fgetpos(FILE *, fpos_t *);
+extern int	 fsetpos(FILE *, fpos_t *);
 extern char	*fgets(char *, int, FILE *);
 extern char	*_bufallo(void);
 

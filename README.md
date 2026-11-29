@@ -1979,3 +1979,4 @@ repair to this list.
 20. 2026-11-30. strcoll, strxfrm, strcspn, strpbrk, and strspn follow the C locale.
 21. 2026-11-30. div and ldiv divide toward zero. bsearch and atexit are in the library.
 22. 2026-11-30. strtol, strtoul, and strtod clamp on overflow. strtod is in LIBF.
+23. 2026-11-30. clearerr, fdopen, vfprintf, vsprintf, fgetpos, and tmpfile.
