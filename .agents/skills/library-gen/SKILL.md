@@ -53,7 +53,7 @@ These were read and match their comments: `strcpy`, `strcat`, `strlen` (pop argu
 
 `gen/MEMCPY.C` saves the original destination and returns it. The old body had no `return`. Its `while (n--)` test left HL = 0, so the call returned a null pointer. The copy itself was right. The countdown is a 16-bit nonzero test, so a count above 32767 already ran the right number of times. `n` is still a signed `int`. Overlap stays undefined.
 
-`gen/MEMCMP.C` subtracts signed `char` values. A byte 0x80 compares less than 0x01. `strcmp` does not have this bug. The count is a signed `int`. Do not assume that truncates until a run shows it. `memcpy`'s countdown did not.
+`gen/MEMCMP.C` compares bytes as `unsigned char`. The old body subtracted signed `char` values, so `0x80` compared below `0x01` and `0x01` compared above `0x80`. The count is still a signed `int`, and the countdown is the same nonzero test as `memcpy`.
 
 `gen/CALLOC.C` multiplies in `register int` (`n *= s`) and passes that to `malloc`. Arguments wider than a signed 16-bit product wrap. A zero product skips the clear. `cfree` calls `free`.
 

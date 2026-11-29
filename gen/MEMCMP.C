@@ -6,7 +6,7 @@ register int	n;
 	short	i;
 
 	while(n--)
-		if(i = *s1++ - *s2++)
+		if(i = (unsigned char)*s1++ - (unsigned char)*s2++)
 			return i;
 	return 0;
 }
