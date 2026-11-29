@@ -1,8 +1,8 @@
 ---
 name: library-stdio
 description: >
-  HI-TECH stdio faults and the FILE contract: gets drops the last character,
-  fgets(n==1) returns NULL, setvbuf treats sbrk failure as a buffer.
+  HI-TECH stdio faults and the FILE contract: fgets(n==1) returns NULL,
+  setvbuf treats sbrk failure as a buffer. gets strips a newline only.
   Use when editing stdio/, or when printf, fopen, or buffering looks wrong.
   /library-stdio
 ---
@@ -15,7 +15,7 @@ On the Z80, `dist/STDIO.H` sets `BUFSIZ` to 512 and `_NFILE` to 8. `_iob` is tha
 
 ## Confirmed
 
-`stdio/GETS.C`, `gets`: calls `fgets(s, -1, stdin)`, then always does `s[strlen(s)-1] = 0`. A line that ends with a newline loses the newline. A line that ends at EOF loses its last data character. Immediate EOF returns NULL. The existence of `gets` is not the bug.
+`stdio/GETS.C`, `gets`: calls `fgets(s, -1, stdin)` and strips the last character only when it is a newline. A line that ends at EOF keeps its last data character. Immediate EOF returns NULL. The old body always wrote `s[strlen(s)-1] = 0`. A 128-byte file of `A` with no newline returned ticks status 4. The same program after `libr r` returned 42, and a newline-terminated line still came back without the newline. The existence of `gets` is not the bug.
 
 `fgets(s, 1, f)` decrements `n` to 0, skips the loop, writes a NUL, and returns NULL because nothing was stored. Callers that pass 1 get NULL rather than an empty string. The `--n` guard is the fix that stopped `fgets` writing past the buffer (README, Mark Ogden). Leave that guard in place.
 

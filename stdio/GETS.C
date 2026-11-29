@@ -22,6 +22,7 @@ char *gets(char *s)
 {
     if ((s = fgets(s, -1, stdin)) == (char *)NULL)
         return (char *)NULL;
-    s[strlen(s)-1] = 0;
+    if (s[strlen(s)-1] == '\n')
+        s[strlen(s)-1] = 0;
     return s;
 }

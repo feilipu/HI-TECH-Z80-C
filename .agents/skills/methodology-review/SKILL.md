@@ -22,7 +22,7 @@ The compiler passes (`CPP`, `P1`, `CGEN`, `OPTIM`, `ZAS`, `LINQ`) are binaries i
 
 | Class | Meaning | Example |
 |-------|---------|---------|
-| (a) | Wrong under K&R, or under the contract this code generator actually emits | `gets` deletes a non-newline; `realloc` frees before the new block exists |
+| (a) | Wrong under K&R, or under the contract this code generator actually emits | `realloc` frees before the new block exists |
 | (b) | The shipped header promises C89, and the body does not | `free(NULL)`, `FLT_EPSILON` |
 | (c) | The header or README names a function and no body is linked | `memmove`, `labs`, `system`, `fdopen` |
 | (d) | Not a defect | Implicit `int`, old-style definitions, signed `char`, 16-bit `int`, `float` the same as `double`, `gets` existing, `_IOMYBUF` polarity |
