@@ -103,6 +103,7 @@ c
 <malloc.c \
 <max.as \
 <memcmp.c \
+<memchr.c \
 <memcpy.c \
 <memmove.as \
 <memset.c \

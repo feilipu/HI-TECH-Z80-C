@@ -9,7 +9,7 @@ c
 <index.as inout.as iregset.as isalpha.as isdigit.as \
 <islower.as isspace.as isupper.as ladd.as land.as ldiv.as \
 <linc.as llrsh.as lmul.as longjmp.as lor.as lrelop.as \
-<lsub.as lxor.as malloc.c max.as memcmp.c memcpy.c memmove.as \
+<lsub.as lxor.as malloc.c max.as memcmp.c memchr.c memcpy.c memmove.as \
 <memset.c pnum.c qsort.c rand.c rcsv.as \
 <rindex.as sbrk.as shar.as shll.as shlr.as strcat.as \
 <strchr.as strcmp.as strcpy.as strlen.as strncat.as \

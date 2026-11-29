@@ -1975,3 +1975,4 @@ repair to this list.
 16. 2026-11-30. index and rindex find the terminator the way strchr and strrchr do.
 17. 2026-11-30. labs returns the absolute value of a long.
 18. 2026-11-30. memmove copies an overlap and returns the destination.
+19. 2026-11-30. memchr scans unsigned bytes. strerror uses the CP/M error table.

@@ -29,3 +29,12 @@ char *  sys_err[] =
     uerr    
 };
 short   sys_ner = sizeof sys_err / sizeof sys_err[0];
+
+char *
+strerror(err)
+int	err;
+{
+	if(err < 0 || err >= sys_ner)
+		return uerr;
+	return sys_err[err];
+}

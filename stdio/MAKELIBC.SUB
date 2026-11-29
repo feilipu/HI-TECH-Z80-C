@@ -79,6 +79,7 @@ libr
 <memcpy.obj	\
 <memmove.obj	\
 <memcmp.obj	\
+<memchr.obj	\
 <memset.obj	\
 <strftime.obj	\
 <asmod.obj	\

@@ -109,6 +109,7 @@ c280
 <e:malloc.c \
 <e:max.as \
 <e:memcmp.c \
+<e:memchr.c \
 <e:memcpy.c \
 <e:memmove.as \
 <e:memset.c \
