@@ -1,12 +1,11 @@
 ---
 name: library-gen
 description: >
-  Confirmed faults in the HI-TECH gen/ runtime: index versus
-  strchr. Multiply, signed divide, memcpy, memcmp, strtok,
-  calloc, malloc, qsort, and ctype were checked under
-  z88dk-ticks. Use when reviewing or editing
-  gen/*.AS or gen/*.C, or when a program miscomputes *, /, strings,
-  or malloc. /library-gen
+  HI-TECH gen/ runtime checked under z88dk-ticks: multiply, signed
+  divide, memcpy, memcmp, strtok, calloc, malloc, qsort, ctype,
+  atoi, index, and rindex. labs, memmove, memchr, and strerror are
+  still absent. Use when reviewing or editing gen/*.AS or gen/*.C,
+  or when a program miscomputes *, /, strings, or malloc. /library-gen
 ---
 
 # Library — `gen/`
@@ -37,12 +36,10 @@ A ticks trace matched toward-zero results for 10/3, 10/-3, -10/3, -10/-3, 100/7,
 
 | Function | What it actually does |
 |----------|------------------------|
-| `strchr` | Compares before the NUL test. `strchr(s, 0)` returns the terminator. No match returns 0 |
-| `index` | Tests NUL first. `index(s, 0)` returns 0. It cannot see the terminator |
-| `strrchr` | `cpdr` from the NUL with BC starting at 1, so the terminator is included. No match returns 0 |
-| `rindex` | Never inspects the NUL. `rindex(s, 0)` returns 0 |
+| `strchr`, `index` | Compare before the NUL test. A search for 0 returns the terminator. No match returns 0 |
+| `strrchr`, `rindex` | `cpdr` from the NUL with BC starting at 1, so the terminator is included. No match returns 0 |
 
-The header comment says `index` is `strchr` and `rindex` is `strrchr`. A failed `strchr` or `strrchr` returns NULL. `strchr(s, 0)` finds the terminator. `index` and `rindex` do not. `strchr` does not export `_index`; they are separate modules.
+The header comment says `index` is `strchr` and `rindex` is `strrchr`. A failed search returns NULL. A search for 0 finds the terminator. `index` and `rindex` use `rcsv`, so they return through `cret`. `strchr` does not export `_index`; they are separate modules. The old `index` tested NUL first, so `index(s, 0)` returned NULL (ticks status 4). The same program after `libr r` returned 42: both functions found the terminator, `rindex` found the last `a` in `aba`, and a miss was NULL. `STRCHR.AS` and `STRRCHR.AS` were not edited.
 
 `gen/STRTOK.C` is C89 `strtok`. The first call passes the string. A later call with a null pointer resumes after the token just returned. Leading delimiters are skipped and the token is terminated in place. An empty delimiter string makes the rest of the string one token. The resume pointer is `static`, and the CRT clears BSS. The old body took four arguments, copied into a caller buffer, and returned the remainder of the source. A two-argument program linked with that module returned ticks status 3. The same program linked after `libr r` returned 42. The old copier remains in the file as `tokscan`. `dist/STRING.H` declares `char *tokscan(char *, char *, size_t, char *)`.
 

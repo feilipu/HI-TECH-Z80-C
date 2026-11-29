@@ -4,7 +4,7 @@
 _rindex:
 	call	rcsv
 
-	ld	bc,0
+	ld	bc,1		;closing nul is part of the string
 	jr	5f
 6:
 	inc	hl
@@ -13,16 +13,9 @@ _rindex:
 	ld	a,(hl)
 	or	a
 	jr	nz,6b
-1:
-	dec	hl
-	ld	a,c
-	or	b
-	jr	z,2f
-	dec	bc
-	ld	a,(hl)
-	cp	e
-	jr	nz,1b
-4:	jp	cret
-
-2:	ld	hl,0
-	jp	4b
+	ld	a,e
+	cpdr
+	inc	hl
+	jp	z,cret
+	ld	hl,0
+	jp	cret

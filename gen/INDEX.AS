@@ -8,11 +8,9 @@ _index:	call	rcsv
 	inc	hl
 3:
 	ld	a,(hl)
+	cp	e		;match first, e may be zero
+	jp	z,cret
 	or	a
-	jr	z,2f
-	cp	e
 	jr	nz,1b
-4:	jp	cret
-
-2:	ld	hl,0
-	jp	4b
+	ld	hl,0
+	jp	cret

@@ -62,7 +62,7 @@ These are C89 or later names the headers declare and the CP/M build does not pro
 | `stdint.h` | `intptr_t` is `unsigned short`. That header is a later graft. Do not treat it as K&R |
 | `limits.h` | `LONG_MIN` is spelled `-2147483648`. The positive literal can overflow a signed long. Not confirmed as a miscompile. If it is ever rewritten, use `(-2147483647L-1)` |
 
-`string.h` says `index` and `strchr` are the same, and `rindex` and `strrchr` are the same. The functions are not (`library-gen`). A failed `strchr` returns NULL.
+`string.h` says `index` and `strchr` are the same, and `rindex` and `strrchr` are the same. They are (`library-gen`). A failed search returns NULL. A search for 0 finds the terminator.
 
 ## ctype
 
