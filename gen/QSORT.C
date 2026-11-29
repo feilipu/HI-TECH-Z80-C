@@ -9,14 +9,16 @@ unsigned width,nel;
 {
 	register char *	x;
 	extern char *	malloc();
-	register int	i,j,l,r;
+	register unsigned	i,j,l,r;
 	struct
 	{
-		int	l,r;
+		unsigned	l,r;
 	}	stack[20];
 	int	s;
 	char	xbuf[800];
 
+	if(nel < 2)
+		return;
 	if(width < sizeof xbuf)
 		x = xbuf;
 	else if(!(x = malloc(width+1)))
@@ -33,7 +35,7 @@ unsigned width,nel;
 		do {
 			i = l;
 			j = r;
-			bmove(base+width*((i+j)/2), x, width);
+			bmove(base+width*(i+(j-i)/2), x, width);
 			do {
 				while((*compar)(base+i*width, x) < 0)
 					i++;
@@ -42,10 +44,24 @@ unsigned width,nel;
 				if(i <= j) {
 					_swap(width, base+i*width, base+j*width);
 					i++;
+					if(j == 0)
+						break;
 					j--;
 				}
 			} while(i <= j);
-			if(j-l < r-i) {
+			if(i > r) {
+				if(l < j) {
+					stack[++s].l = l;
+					stack[s].r = j;
+				}
+				l = i;
+			} else if(j < l) {
+				if(i < r) {
+					stack[++s].l = i;
+					stack[s].r = r;
+				}
+				r = j;
+			} else if(j-l < r-i) {
 				if(i < r) {	/* stack right partition */
 					stack[++s].l = i;
 					stack[s].r = r;

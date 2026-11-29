@@ -2,8 +2,9 @@
 name: library-gen
 description: >
   Confirmed faults in the HI-TECH gen/ runtime: index versus
-  strchr, qsort. Multiply, signed divide, memcpy, memcmp, strtok,
-  calloc, and malloc were checked under z88dk-ticks. Use when reviewing or editing
+  strchr, and the ctype table. Multiply, signed divide, memcpy,
+  memcmp, strtok, calloc, malloc, and qsort were checked under
+  z88dk-ticks. Use when reviewing or editing
   gen/*.AS or gen/*.C, or when a program miscomputes *, /, strings,
   or malloc. /library-gen
 ---
@@ -65,7 +66,7 @@ These were read and match their comments: `strcpy`, `strcat`, `strlen` (pop argu
 
 ## qsort, atoi, ctype, setjmp
 
-`gen/QSORT.C`: `i`, `j`, `l`, `r` are signed `int` and `nel` is unsigned. `(i+j)/2` overflows when both ends exceed about 16383, so the pivot is wrong for a large array of narrow elements. `nel > 32767` makes `r` negative. `malloc` failure returns without sorting. The frame holds `char xbuf[800]` plus `stack[20]`.
+`gen/QSORT.C` keeps Wirth's sort. `i`, `j`, `l`, `r`, and the explicit stack are unsigned. `nel < 2` returns immediately, so `nel - 1` does not wrap. The pivot index is `i + (j - i) / 2`. An empty side is stacked without a wrapped width. After a swap at index 0, `j` is not decremented. `s` stays a signed `int`. The 800-byte `xbuf` is unchanged. A failed `malloc` still returns without sorting. The old signed `(i + j) / 2` walked off the array: a 16000-byte sort returned 42 in 525877085 T-states, and a 16416-byte sort on that library did not return within 2000000000 T-states. The same 16416-byte program after `libr r` returned 42 in 537811954 T-states. That run also sorted 6 bytes and called `qsort` with `nel` of 0 and 1.
 
 `gen/ATOI.AS` skips only space and tab, not the rest of `isspace`. No overflow check.
 
