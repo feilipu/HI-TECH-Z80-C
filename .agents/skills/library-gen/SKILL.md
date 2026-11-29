@@ -2,8 +2,8 @@
 name: library-gen
 description: >
   Confirmed faults in the HI-TECH gen/ runtime: index versus
-  strchr, malloc, qsort. Multiply, signed divide, memcpy, memcmp,
-  and strtok were checked under z88dk-ticks. Use when reviewing or editing
+  strchr, qsort. Multiply, signed divide, memcpy, memcmp, strtok,
+  calloc, and malloc were checked under z88dk-ticks. Use when reviewing or editing
   gen/*.AS or gen/*.C, or when a program miscomputes *, /, strings,
   or malloc. /library-gen
 ---
@@ -57,7 +57,7 @@ These were read and match their comments: `strcpy`, `strcat`, `strlen` (pop argu
 
 `gen/CALLOC.C` multiplies in `unsigned`. If `s` is non-zero and `n > 65535 / s`, it returns NULL. The clear is still `bmove` upward from the first zero byte. `cfree` calls `free`. The old body multiplied in `register int` and passed the wrapped product to `malloc`. `calloc(300, 300)` linked with that module returned a block (ticks status 4). The same program after `libr r` returned 42: that call was NULL, and `calloc(2, 4)` was eight zero bytes.
 
-`gen/MALLOC.C` is V7 circular first-fit. `struct store` is 3 bytes. `malloc(0)` wraps the rounding formula to 3 and can return a block; C89 allows that. A request with `nw >= 65531` wraps the same unsigned expression and can return a tiny block. `free(NULL)` returns without writing. The old body cleared the flag of the header at `NULL - 1`, which is the byte at `0xFFFF` (ticks status 4). The same program after `libr r` returned 42, and a following `malloc` still stored a byte. `realloc(NULL, n)` is `malloc(n)`. A grow allocates the new block before freeing the old one, so a failed `malloc` leaves the old block busy. The old body freed first: with the heap full, `realloc` of 64 bytes to 20000 returned NULL and the next `malloc(64)` was handed that same pointer (ticks status 4). The same program after `libr r` returned 42. A null pointer, a grow from 32 to 64, and the failed grow were all in that run. `static temp` is documented as "coroutines assume no auto": `malloc` is not re-entrant. The old overlap store `q[q+ns-xp] = allocx` went away with the free-first path. `allocx` is still written when a block is split.
+`gen/MALLOC.C` is V7 circular first-fit. `struct store` is 3 bytes. `malloc(0)` wraps the rounding formula to 3 and can return a block; C89 allows that. A request with `nw >= 65531` used to wrap that expression and return a tiny block (ticks status 4). `malloc` now returns NULL when `nw != 0` and `nw + sizeof(struct store) * 2 - 1` wraps. The same program after `libr r` returned 42: that call was NULL, `malloc(8)` stored a byte, and `malloc(0)` was still non-NULL. The arena is unchanged. `free(NULL)` returns without writing. The old body cleared the flag of the header at `NULL - 1`, which is the byte at `0xFFFF` (ticks status 4). The same program after `libr r` returned 42, and a following `malloc` still stored a byte. `realloc(NULL, n)` is `malloc(n)`. A grow allocates the new block before freeing the old one, so a failed `malloc` leaves the old block busy. The old body freed first: with the heap full, `realloc` of 64 bytes to 20000 returned NULL and the next `malloc(64)` was handed that same pointer (ticks status 4). The same program after `libr r` returned 42. A null pointer, a grow from 32 to 64, and the failed grow were all in that run. `static temp` is documented as "coroutines assume no auto": `malloc` is not re-entrant. The old overlap store `q[q+ns-xp] = allocx` went away with the free-first path. `allocx` is still written when a block is split.
 
 `gen/BMOVE.AS` is `ldir` (`cpu-z80`). `calloc` uses it in the safe direction.
 

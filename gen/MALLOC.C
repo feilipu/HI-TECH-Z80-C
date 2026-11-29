@@ -54,6 +54,8 @@ unsigned nw;
 		sbusy(allocs[0]);
 		sbusy(allocs[1]);
 	}
+	if(nw != 0 && nw + sizeof(struct store)*2 - 1 < nw)
+		return(NULL);
 	nw = ((nw - 1 + sizeof(struct store)*2)/sizeof(struct store)) * sizeof(struct store);
 	ASSERT(allocp>=allocs && allocp<=alloct);
 	ASSERT(allock());
