@@ -11,7 +11,7 @@ description: >
 
 # Library — `gen/`
 
-This is the code generator's runtime. Names and register contracts are in `compiler-hitech`. Multiply, signed divide, `memcpy`, `memcmp`, `strtok`, and `realloc` were executed with z88dk-ticks. The other entries were read from the sources. The library exports the symbols.
+This is the code generator's runtime. Names and register contracts are in `compiler-hitech`. Multiply, signed divide, `memcpy`, `memcmp`, `strtok`, `realloc`, `free`, `calloc`, `malloc`, `qsort`, and `ctype` were executed with z88dk-ticks. `atoi` and `longjmp` were read from the sources. The library exports the symbols.
 
 ## 16-bit multiply — checked, not a defect
 
@@ -42,7 +42,7 @@ A ticks trace matched toward-zero results for 10/3, 10/-3, -10/3, -10/-3, 100/7,
 | `strrchr` | `cpdr` from the NUL with BC starting at 1, so the terminator is included. No match returns 0 |
 | `rindex` | Never inspects the NUL. `rindex(s, 0)` returns 0 |
 
-The header comment says `index` is `strchr` and `rindex` is `strrchr`. The v3.09-4 README says a failed search returns the ending NUL. Neither is what the code does. `strchr` does not export `_index`; they are separate modules.
+The header comment says `index` is `strchr` and `rindex` is `strrchr`. A failed `strchr` or `strrchr` returns NULL. `strchr(s, 0)` finds the terminator. `index` and `rindex` do not. `strchr` does not export `_index`; they are separate modules.
 
 `gen/STRTOK.C` is C89 `strtok`. The first call passes the string. A later call with a null pointer resumes after the token just returned. Leading delimiters are skipped and the token is terminated in place. An empty delimiter string makes the rest of the string one token. The resume pointer is `static`, and the CRT clears BSS. The old body took four arguments, copied into a caller buffer, and returned the remainder of the source. A two-argument program linked with that module returned ticks status 3. The same program linked after `libr r` returned 42. The old copier remains in the file as `tokscan`. `dist/STRING.H` does not declare it.
 

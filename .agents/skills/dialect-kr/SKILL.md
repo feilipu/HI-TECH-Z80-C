@@ -57,13 +57,12 @@ These are C89 or later names the headers declare and the CP/M build does not pro
 | Header | Declared, not in the CP/M link |
 |--------|--------------------------------|
 | `string.h` | `memmove`, `memchr`, `strerror`. `strcoll`, `strcspn`, `strpbrk`, `strspn` are already commented out |
-| `string.h` | `strtok` is declared with two arguments. The body has four. See `library-gen` |
 | `stdlib.h` | `system`, `labs`. There is no C89 `div` / `ldiv`. The helper `ldiv` in `gen/IDIV.AS` is unsigned 16-bit divide |
 | `stdio.h` | `fdopen` |
 | `stdint.h` | `intptr_t` is `unsigned short`. That header is a later graft. Do not treat it as K&R |
 | `limits.h` | `LONG_MIN` is spelled `-2147483648`. The positive literal can overflow a signed long. Not confirmed as a miscompile. If it is ever rewritten, use `(-2147483647L-1)` |
 
-`string.h` also says `index` and `strchr` are the same, and the README says a failed search returns the terminating NUL. The code does neither (`library-gen`).
+`string.h` says `index` and `strchr` are the same, and `rindex` and `strrchr` are the same. The functions are not (`library-gen`). A failed `strchr` returns NULL.
 
 ## ctype
 

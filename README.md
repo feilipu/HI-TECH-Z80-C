@@ -449,9 +449,11 @@ STRING.H
 strchr() and strrchr()
         char *strchr(char *s, int c)
         char *strrchr(char *s, int c)
-    These functions - as well as index() and rindex() (which are identical)
-    previously returned a NULL for no match.  The functions now return
-    a pointer to the character string's ending NUL character.
+    No match returns NULL.  A search for 0 finds the terminating NUL.
+    index() and rindex() are separate functions.  They do not use these
+    tests.  The March 2020 wording said a failed search returned the
+    ending NUL and that the two pairs were identical.  That wording was
+    wrong.
 
 stricmp() and strnicmp()
         char stricmp(char *s1, char *s2)
@@ -480,11 +482,12 @@ strdup()
     using free().
 
 strtok()
-        char *strtok(char *s, char *tok, size_t toklen, char *brk)
-    Copies characters from s to tok until it encounters one of the
-    characters in brk or until toklen-1 characters have been copied
-    (whichever comes first).  It then adds a NUL character to the
-    end of the string.  This is a non-conforming POSIX function.
+        char *strtok(char *s, char *delim)
+    The first call passes the string.  A later call with a null pointer
+    resumes after the token just returned.  Leading delimiters are skipped
+    and the token is terminated in place.  The March 2020 note described a
+    four-argument copier.  That body remains in the source as tokscan and
+    is not the library function.  See Library repairs, item 3.
 
 TIME.H
     Now includes a prototype for strftime() - see below.
@@ -1946,3 +1949,23 @@ provider to be able to post messages.
 --
 
 Tony Nicholson, Monday 02-Nov-2026
+
+## Library repairs
+<!-- November 30, 2026 -->
+
+Corrections in dist/LIBC.LIB and z280dist/LIB280C.LIB.  Each one was proved
+under z88dk-ticks before the library module was replaced.  Append the next
+repair to this list.
+
+1. 2026-11-30. memcpy returns the destination.
+2. 2026-11-30. memcmp compares bytes as unsigned char.
+3. 2026-11-30. strtok is the two-argument C89 function.
+4. 2026-11-30. gets strips a newline only.
+5. 2026-11-30. realloc allocates the new block first.
+6. 2026-11-30. free(NULL) does nothing.
+7. 2026-11-30. setvbuf rejects an sbrk failure.
+8. 2026-11-30. calloc rejects a product that does not fit in unsigned.
+9. 2026-11-30. malloc rejects a request the rounding would wrap.
+10. 2026-11-30. qsort indexes the pivot without a signed overflow.
+11. 2026-11-30. ctype classifies values 128..255 as controls.
+12. 2026-11-30. isprint is false for the space controls.

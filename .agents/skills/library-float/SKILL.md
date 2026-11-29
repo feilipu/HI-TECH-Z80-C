@@ -33,6 +33,6 @@ The comment says "smallest x such that x+1.0 != 1.0". The value is negative and 
 
 `float/SQRT.C`: `sqrt(x)` for `x <= 0` returns 0. It does not set `errno` or `EDOM`. Newton, at most 20 iterations.
 
-`float/ATOF.C` skips with `isspace` (so a byte 128..255 walks off `_ctype_`, see `library-gen`). The exponent is a `short`; a huge exponent overflows it, and the scale loop can run for a long time. Repeated `* 10` in a 24-bit mantissa loses digits. No digit string returns 0.
+`float/ATOF.C` skips with `isspace`. Values 128..255 are `_C` only, so `isspace` is false for them (`library-gen`). The exponent is a `short`; a huge exponent overflows it, and the scale loop can run for a long time. Repeated `* 10` in a 24-bit mantissa loses digits. No digit string returns 0.
 
 `math.h` declares `sin`, `cos`, `tan`, `log`, `pow`, `exp`, and the rest. Those files were not audited. Do not claim they set `errno`.
