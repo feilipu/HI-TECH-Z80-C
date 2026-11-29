@@ -1969,3 +1969,4 @@ repair to this list.
 10. 2026-11-30. qsort indexes the pivot without a signed overflow.
 11. 2026-11-30. ctype classifies values 128..255 as controls.
 12. 2026-11-30. isprint is false for the space controls.
+13. 2026-11-30. fgets of one byte returns the empty string.
