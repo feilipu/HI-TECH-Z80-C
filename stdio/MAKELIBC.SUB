@@ -110,6 +110,7 @@ libr
 <index.obj	\
 <strchr.obj	\
 <qsort.obj	\
+<strdup.obj	\
 <malloc.obj	\
 <max.obj  	\
 <div.obj	\
@@ -145,7 +146,6 @@ libr
 <strncpy.obj	\
 <strstr.obj	\
 <strnstr.obj	\
-<strdup.obj	\
 <stricmp.obj	\
 <stristr.obj	\
 <strnicmp.obj	\
