@@ -44,8 +44,13 @@ double	x, y;
 	unsigned char	sign = 0;
 	unsigned long	yi;
 	
-	if(x == 0.0)
+	if(x == 0.0) {
+		if(y <= 0.0) {
+			errno = EDOM;
+			return 0.0;
+		}
 		return 0.0;
+	}
 	if(y == 0.0)
 		return 1.0;
 	if(x < 0.0) {
