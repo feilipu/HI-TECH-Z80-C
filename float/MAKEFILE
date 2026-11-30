@@ -17,7 +17,7 @@ ENHUFF	= $(BIN)/enhuff
 	$(AS) $(ASFLAGS) $<
 
 SRCS	= printf.c fprintf.c sprintf.c scanf.c fscanf.c sscanf.c \
-	  atof.c doprnt.c doscan.c ltof.as ftol.as asfloat.as finc.as \
+	  atof.c difftime.c doprnt.c doscan.c ltof.as ftol.as asfloat.as finc.as \
 	  fbcd.as fnum.c frndint.as tan.c acos.c asin.c \
 	  atan2.c atan.c cos.c sin.c sinh.c cosh.c tanh.c exp.c \
 	  log.c evalpoly.c sqrt.c frexp.as fabs.c ceil.c floor.c float.as
@@ -28,7 +28,7 @@ OBJS	= printf.obj fprintf.obj sprintf.obj scanf.obj fscanf.obj \
 	  atan2.obj atan.obj cos.obj sin.obj sinh.obj \
 	  cosh.obj tanh.obj exp.obj log.obj evalpoly.obj \
 	  sqrt.obj frexp.obj fabs.obj ceil.obj floor.obj finc.obj asfloat.obj \
-	  frndint.obj ftol.obj ltof.obj float.obj
+	  frndint.obj ftol.obj difftime.obj ltof.obj float.obj
 
 zlibf.lib:	$(OBJS)
 		$(AR) zlibf.lib $?

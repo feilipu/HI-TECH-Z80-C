@@ -45,7 +45,7 @@ register char *	fmt;
 int **		args;
 {
 	uchar	c, sign, base, n, noass,len;
-	char	width ;
+	int	width;
 	char *	sptr;
 	int	ch;
 	long	val;
@@ -77,6 +77,10 @@ loop:
 			case 'h':
 				goto loop;
 
+			case 'i':
+				base = 0;
+				break;
+
 			case 'D':
 				len++;
 			case 'd':
@@ -94,6 +98,10 @@ loop:
 			case 'x':
 				base = 16;
 				break ;
+
+			case 'u':
+				base = 10;
+				break;
 
 			case 's':
 				wspace();
@@ -151,6 +159,33 @@ loop:
 			if(ch == '-') {
 				sign++;
 				ch = getc(fp);
+			} else if(ch == '+')
+				ch = getc(fp);
+			if(base == 0) {
+				int	nch, h;
+
+				base = 10;
+				if(ch == '0') {
+					nch = getc(fp);
+					if(nch == 'x' || nch == 'X') {
+						h = getc(fp);
+						if(range(h, 16) != -1) {
+							base = 16;
+							ch = h;
+						} else {
+							if(h != EOF)
+								ungetc(h, fp);
+							ungetc(nch, fp);
+							base = 8;
+							ch = '0';
+						}
+					} else {
+						if(nch != EOF)
+							ungetc(nch, fp);
+						base = 8;
+						ch = '0';
+					}
+				}
 			}
 			if(range(ch, base) == -1)
 				return n ? n : feof(fp) ? EOF : 0;

@@ -16,33 +16,36 @@ ENHUFF	= /usr/hitech/bin/enhuff
 SRCS	= abs.as allsh.as alrsh.as asallsh.as asalrsh.as asar.as \
 	  asdiv.as asladd.as asland.as asll.as asllrsh.as aslmul.as \
 	  aslor.as aslr.as aslsub.as aslxor.as asmod.as asmul.as \
-	  atoi.as atol.c bitfield.as blkclr.as blkcpy.c bmove.as \
+	  atoi.as atol.c strtol.c bitfield.as blkclr.as blkcpy.c bmove.as \
 	  calloc.c csv.as ctype.c ctype_.c brelop.as wrelop.as frelop.as \
-	  getsp.as idiv.as imul.as index.as inout.as \
+	  getsp.as div.c cldiv.c bsearch.c idiv.as imul.as index.as inout.as \
 	  iregset.as isalpha.as isdigit.as islower.as isspace.as isupper.as \
 	  ladd.as land.as ldiv.as linc.as llrsh.as lmul.as \
-	  longjmp.as lor.as lrelop.as lsub.as lxor.as malloc.c \
-	  max.as memcmp.c memcpy.c memset.c pnum.c  \
+	  locale.c longjmp.as lor.as lrelop.as lsub.as lxor.as malloc.c \
+	  max.as memcmp.c memchr.c memcpy.c memmove.as memset.c pnum.c  \
 	  qsort.c swap.as rand.c rcsv.as rindex.as sbrk.as shar.as \
-	  shll.as shlr.as strcat.as strchr.as strcmp.as strcpy.as \
+	  shll.as shlr.as strcat.as strchr.as strcoll.c strcmp.as strcspn.c strpbrk.c strspn.c strxfrm.c strcpy.as \
 	  strlen.as strncat.as strncmp.as strncpy.as strrchr.as \
+	  stricmp.as strnicmp.as strftime.c strdup.c strtok.c \
+	  strstr.c strnstr.c stristr.c strnistr.c \
 	  tolower.as toupper.as xtoi.as
 
-OBJS	= memcpy.obj memcmp.obj memset.obj \
+OBJS	= memcpy.obj memcmp.obj memchr.obj memmove.obj memset.obj \
 	  abs.obj asallsh.obj allsh.obj asalrsh.obj asar.obj \
 	  asdiv.obj asladd.obj asland.obj asll.obj asllrsh.obj \
 	  aslmul.obj aslor.obj aslsub.obj aslxor.obj asmod.obj \
-	  atoi.obj atol.obj bitfield.obj blkclr.obj blkcpy.obj calloc.obj \
+	  atoi.obj atol.obj strtol.obj bitfield.obj blkclr.obj blkcpy.obj calloc.obj \
 	  asmul.obj ctype_.obj getsp.obj index.obj strchr.obj \
 	  inout.obj iregset.obj isalpha.obj isdigit.obj \
 	  islower.obj isspace.obj isupper.obj ladd.obj land.obj \
 	  linc.obj llrsh.obj longjmp.obj lor.obj lrelop.obj frelop.obj \
-	  brelop.obj wrelop.obj lsub.obj lxor.obj malloc.obj idiv.obj max.obj \
+	  brelop.obj locale.obj wrelop.obj lsub.obj lxor.obj strdup.obj malloc.obj div.obj cldiv.obj bsearch.obj idiv.obj max.obj \
 	  pnum.obj ldiv.obj qsort.obj swap.obj aslr.obj bmove.obj \
 	  imul.obj rand.obj alrsh.obj lmul.obj rindex.obj strrchr.obj \
 	  sbrk.obj shar.obj shll.obj shlr.obj strcat.obj \
-	  strcmp.obj strcpy.obj strlen.obj strncat.obj strncmp.obj \
-	  strncpy.obj csv.obj rcsv.obj sys.obj tolower.obj \
+	  strcoll.obj strcmp.obj strcspn.obj strpbrk.obj strspn.obj strxfrm.obj strcpy.obj strlen.obj strncat.obj strncmp.obj \
+	  strncpy.obj strftime.obj strstr.obj strnstr.obj strtok.obj stricmp.obj \
+	  stristr.obj strnistr.obj strnicmp.obj csv.obj rcsv.obj sys.obj tolower.obj \
 	  toupper.obj xtoi.obj
 
 zlibc.lib:	$(OBJS)

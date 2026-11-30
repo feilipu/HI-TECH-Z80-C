@@ -7,6 +7,17 @@
 
 int fflush(register FILE *f)
 {
+	FILE *	p;
+	int	r;
+
+	if(f == (FILE *)0) {
+		r = 0;
+		for(p = _iob; p < &_iob[_NFILE]; p++)
+			if((p->_flag & (_IOWRT|_IODIRN)) == (_IOWRT|_IODIRN))
+				if(fflush(p) == EOF)
+					r = EOF;
+		return r;
+	}
 	if (f->_flag & _IOREAD && !(f->_flag & _IODIRN)) {
 		/* File in read mode and not modified */
 		f->_cnt = 0;

@@ -8,6 +8,7 @@
 #define _P	0x10
 #define _C	0x20
 #define	_X	0x40
+#define	_B	0x80
 
 extern	unsigned char	_ctype_[];	/* in libc.lib */
 
@@ -19,7 +20,7 @@ extern	unsigned char	_ctype_[];	/* in libc.lib */
 #define	isspace(c)	((_ctype_+1)[c]&_S)
 #define ispunct(c)	((_ctype_+1)[c]&_P)
 #define isalnum(c)	((_ctype_+1)[c]&(_U|_L|_N))
-#define isprint(c)	((_ctype_+1)[c]&(_P|_U|_L|_N|_S))
+#define isprint(c)	((_ctype_+1)[c]&(_P|_U|_L|_N|_B))
 #define isgraph(c)	((_ctype_+1)[c]&(_P|_U|_L|_N))
 #define iscntrl(c)	((_ctype_+1)[c]&_C)
 #define isascii(c)	(!((c)&0xFF80))

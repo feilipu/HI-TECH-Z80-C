@@ -7,7 +7,7 @@
 typedef	int		ptrdiff_t;	/* result type of pointer difference */
 typedef	unsigned	size_t;		/* type yielded by sizeof */
 #define	_STDDEF
-#define	offsetof(ty, mem)	((int)&(((ty *)0)->mem))
+#define	offsetof(ty, mem)	((unsigned)&(((ty *)0)->mem))
 #endif	_STDDEF
 
 #ifndef	NULL
@@ -29,13 +29,15 @@ extern int	 strcasecmp(char *, char *);
 extern int	 strncmp(char *, char *, size_t);
 extern int	 strncasecmp(char *, char *, size_t);
 #define strnicmp strncasecmp
-/* extern size_t	 strcoll(char *, size_t, char *); */ /* missing */
+extern int	 strcoll(char *, char *);
 extern void	*memchr(void *, int, size_t);
-/* extern size_t	 strcspn(char *, char *); */ /* missing */
-/* extern char	*strpbrk(char *, char *); */ /* missing */
-/* extern size_t	 strspn(char *, char *); *//* missing */
+extern size_t	 strcspn(char *, char *);
+extern char	*strpbrk(char *, char *);
+extern size_t	 strspn(char *, char *);
+extern size_t	 strxfrm(char *, char *, size_t);
 extern char	*strstr(char *, char *);
 extern char	*strtok(char *, char *);
+extern char	*tokscan(char *, char *, size_t, char *);
 extern void	*memset(void *, int, size_t);
 extern char	*strerror(int);
 extern size_t	 strlen(char *);

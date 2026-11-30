@@ -1,20 +1,64 @@
 /*
-**  strtok() -- public domain by Ray Gardner, modified by Bob Stout
-**              not modified for Hi-Tech C by Pierre Gielen :-)
-**              comment corrected by Arnold Metselaar
+**  strtok -- the two-argument C89 tokenizer STRING.H declares.
+**  The first call passes the string. A later call with a null pointer
+**  resumes after the token just returned. Leading delimiters are skipped
+**  and the token is terminated in place. An empty delimiter string makes
+**  the rest of the string one token.
 **
-**   You pass this function a string to parse, a buffer to receive the
-**   "token" that gets scanned, the length of the buffer, and a string of
-**   "break" characters that stop the scan.  It will copy the string into
-**   the buffer up to any of the break characters, or until the buffer is
-**   full, and will always leave the buffer null-terminated.  It will
-**   return a pointer to the first character from s that was not copied to
-**   tok.
+**  tokscan is the previous four-argument copier: source, buffer, length,
+**  and break characters. It copies into the buffer and returns the remainder
+**  of the source. STRING.H declares it. Nothing in this tree calls it.
 */
 
 #include <stddef.h>
 
-char *strtok(char *s, char *tok, size_t toklen, char *brk)
+static char *savs;
+
+char *
+strtok(s, delim)
+char *s;
+char *delim;
+{
+      char *tok;
+      char *d;
+
+      if (s == 0)
+      {
+            s = savs;
+            if (s == 0)
+                  return 0;
+      }
+      while (*s)
+      {
+            for (d = delim; *d; d++)
+                  if (*s == *d)
+                        break;
+            if (*d == 0)
+                  break;
+            s++;
+      }
+      if (*s == 0)
+      {
+            savs = s;
+            return 0;
+      }
+      tok = s;
+      while (*s)
+      {
+            for (d = delim; *d; d++)
+                  if (*s == *d)
+                        break;
+            if (*d)
+                  break;
+            s++;
+      }
+      if (*s)
+            *s++ = 0;
+      savs = s;
+      return tok;
+}
+
+char *tokscan(char *s, char *tok, size_t toklen, char *brk)
 {
       char *lim, *b;
 

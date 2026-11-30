@@ -5,7 +5,8 @@
 
 typedef void *	va_list[1];
 
-#define	va_start(ap, parmn)	*ap = (char *)&parmn + sizeof parmn
+/* A smaller last parameter still occupies an int slot. */
+#define	va_start(ap, parmn)	*ap = (char *)&parmn + (sizeof parmn < sizeof(int) ? sizeof(int) : sizeof parmn)
 
 #define	va_arg(ap, type)	(*(*(type **)ap)++)
 

@@ -5,20 +5,22 @@ digit:	sub	'0'
 	ccf
 	ret
 
-	global	_atoi
+	global	_atoi,__ctype_
 _atoi:	pop	bc	;return address
 	pop	de
 	push	de
 	push	bc
-	ld	hl,0
 1:
 	ld	a,(de)
 	inc	de
-	cp	' '
-	jr	z,1b
-	cp	'	'	;tab
-	jr	z,1b
+	ld	hl,__ctype_+1
+	ld	c,a
+	ld	b,0
+	add	hl,bc
+	bit	3,(hl)		;_S
+	jr	nz,1b
 	dec	de		;point to 1st non blank char
+	ld	hl,0		;skip used HL as a pointer
 	cp	'-'
 	jr	z,3f
 	cp	'+'

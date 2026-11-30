@@ -7,7 +7,7 @@
 typedef	int		ptrdiff_t;	/* result type of pointer difference */
 typedef	unsigned	size_t;		/* type yielded by sizeof */
 
-#define	offsetof(ty, mem)	((int)&(((ty *)0)->mem))
+#define	offsetof(ty, mem)	((unsigned)&(((ty *)0)->mem))
 
 #define	_STDDEF
 
@@ -23,6 +23,9 @@ extern int	errno;			/* system error number */
 extern double	 atof(char *);
 extern int	 atoi(char *);
 extern long	 atol(char *);
+extern double	 strtod(char *, char **);
+extern long	 strtol(char *, char **, int);
+extern unsigned long	 strtoul(char *, char **, int);
 extern int	 rand(void);
 extern void	 srand(unsigned int);
 extern void	*calloc(size_t, size_t);
@@ -37,5 +40,18 @@ typedef int (*__qsort_compf)(void *, void *);  /* workaround compiler bug */
 extern void	 qsort(void *, size_t, size_t, __qsort_compf);
 extern int	 abs(int);
 extern long	 labs(long);
+typedef struct {
+	int	quot;
+	int	rem;
+} div_t;
+typedef struct {
+	long	quot;
+	long	rem;
+} ldiv_t;
+extern div_t	 div(int, int);
+extern ldiv_t	 ldiv(long, long);
+typedef int (*__bsrch_cmpf)(void *, void *);	/* workaround compiler bug */
+extern void	*bsearch(void *, void *, size_t, size_t, __bsrch_cmpf);
+extern int	 atexit(void (*)(void));
 
 #endif

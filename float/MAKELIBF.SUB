@@ -44,6 +44,7 @@ C
 <d:ASFLOAT.AS \
 <d:FRNDINT.AS \
 <d:FTOL.AS \
+<d:DIFFTIME.C \
 <d:LTOF.AS \
 <d:FLOAT.AS
 ;
@@ -84,6 +85,7 @@ libr
 <ASFLOAT.OBJ \
 <FRNDINT.OBJ \
 <FTOL.OBJ \
+<DIFFTIME.OBJ \
 <LTOF.OBJ \
 <FLOAT.OBJ
 ;

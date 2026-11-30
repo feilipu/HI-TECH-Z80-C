@@ -25,6 +25,7 @@ c
 <assert.c \
 <atoi.as \
 <atol.c \
+<strtol.c \
 <bdos.as \
 <bios.as \
 <bitfield.as \
@@ -77,6 +78,9 @@ c
 <getsp.as \
 <getuid.as \
 <getw.c \
+<div.c \
+<cldiv.c \
+<bsearch.c \
 <idiv.as \
 <imul.as \
 <index.as \
@@ -95,6 +99,7 @@ c
 <linc.as \
 <llrsh.as \
 <lmul.as \
+<locale.c \
 <longjmp.as \
 <lor.as \
 <lrelop.as \
@@ -103,7 +108,9 @@ c
 <malloc.c \
 <max.as \
 <memcmp.c \
+<memchr.c \
 <memcpy.c \
+<memmove.as \
 <memset.c \
 <mktime.c \
 <open.c \
@@ -140,7 +147,12 @@ c
 <stdclean.c \
 <strcat.as \
 <strchr.as \
+<strcoll.c \
 <strcmp.as \
+<strcspn.c \
+<strpbrk.c \
+<strspn.c \
+<strxfrm.c \
 <strcpy.as \
 <strdup.c \
 <strftime.c \

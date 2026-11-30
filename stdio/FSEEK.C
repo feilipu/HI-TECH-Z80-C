@@ -95,3 +95,25 @@ register FILE *	f;
 		return pos + f->_cnt;
 	return pos - f->_cnt;
 }
+
+int
+fgetpos(f, pos)
+register FILE *	f;
+long *		pos;
+{
+	long	n;
+
+	n = ftell(f);
+	if(n < 0)
+		return -1;
+	*pos = n;
+	return 0;
+}
+
+int
+fsetpos(f, pos)
+register FILE *	f;
+long *		pos;
+{
+	return fseek(f, *pos, 0);
+}

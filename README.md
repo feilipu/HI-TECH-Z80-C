@@ -11,7 +11,7 @@ ZXCC[^3].
 Each release is a consolidated milestone with various updates and
 patches applied.  You should read this README.md file for details.
 
-The latest release is V3.09-21 (see Modification History below).
+The latest release is V3.09-21a (see Modification History below).
 
 If you only wish to download the latest binary distribution, download
 it from
@@ -441,17 +441,18 @@ which are applicable to generic CP/M as well as MSX.
 
 ```
 STRING.H
-    The header file has been changed to reflect the available
-    functions in LIBC.LIB.  There are still missing routines -
-    namely strcoll() strcspn() strpbrk() and strspn() and these
-    have been commented out for now.
+    The header lists the string functions in LIBC.LIB.  strcoll(),
+    strcspn(), strpbrk(), and strspn() are in the library.
+    See LIBRARY-REPAIRS.md, repair 20.
 
 strchr() and strrchr()
         char *strchr(char *s, int c)
         char *strrchr(char *s, int c)
-    These functions - as well as index() and rindex() (which are identical)
-    previously returned a NULL for no match.  The functions now return
-    a pointer to the character string's ending NUL character.
+    No match returns NULL.  A search for 0 finds the terminating NUL.
+    index() and rindex() are separate functions.  They do not use these
+    tests.  The March 2020 wording said a failed search returned the
+    ending NUL and that the two pairs were identical.  That wording was
+    wrong.
 
 stricmp() and strnicmp()
         char stricmp(char *s1, char *s2)
@@ -465,7 +466,7 @@ strstr(), strnstr(), stristr() and strnistr()
         char *strcasestr(char *t, char *s)
         char *strncasestr(char *t, char *s, unsigned int n)
     These extra functions locate the first occurrence of string s in
-    string t.  The functions strnstr() and strcasestr() read at most
+    string t.  The functions strnstr() and strncasestr() read at most
     n characters from the string t.  The functions strcasestr() and
     strncasestr() use case insensitive comparisons.
     All these functions return a pointer to the first character of
@@ -480,11 +481,12 @@ strdup()
     using free().
 
 strtok()
-        char *strtok(char *s, char *tok, size_t toklen, char *brk)
-    Copies characters from s to tok until it encounters one of the
-    characters in brk or until toklen-1 characters have been copied
-    (whichever comes first).  It then adds a NUL character to the
-    end of the string.  This is a non-conforming POSIX function.
+        char *strtok(char *s, char *delim)
+    The first call passes the string.  A later call with a null pointer
+    resumes after the token just returned.  Leading delimiters are skipped
+    and the token is terminated in place.  The March 2020 note described a
+    four-argument copier.  That body remains available as tokscan().
+    See LIBRARY-REPAIRS.md, repair 3.
 
 TIME.H
     Now includes a prototype for strftime() - see below.
@@ -1946,3 +1948,13 @@ provider to be able to post messages.
 --
 
 Tony Nicholson, Monday 02-Nov-2026
+
+## Release v3.09-21a
+<!-- November 30, 2026 -->
+
+Phillip Stevens, 30 November 2026.
+
+This update repairs the C library shipped with V3.09-21.  The compiler
+driver is unchanged.  The corrected modules are in dist/LIBC.LIB,
+dist/LIBF.LIB, z280dist/LIB280C.LIB, and z280dist/LIB280F.LIB.  Each
+repair is described in [LIBRARY-REPAIRS.md](LIBRARY-REPAIRS.md).

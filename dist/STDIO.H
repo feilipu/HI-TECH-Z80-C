@@ -25,7 +25,7 @@
 typedef	int		ptrdiff_t;
 typedef	unsigned	size_t;
 #define	_STDDEF
-#define	offsetof(ty, mem)	((int)&(((ty *)0)->mem))
+#define	offsetof(ty, mem)	((unsigned)&(((ty *)0)->mem))
 #endif	_STDDEF
 
 #ifndef FILE
@@ -43,6 +43,8 @@ extern	struct	_iobuf
 
 #define	FILE		struct _iobuf
 #endif	FILE
+
+typedef	long		fpos_t;
 
 #ifndef SEEK_SET
 #define SEEK_SET 0
@@ -71,6 +73,13 @@ extern	struct	_iobuf
 #endif	NULL
 
 #define	EOF		(-1)
+#define	L_tmpnam	13
+#define	TMP_MAX		25
+
+#include	<stdarg.h>
+
+extern int	 vfprintf(FILE *, char *, va_list);
+extern int	 vsprintf(char *, char *, va_list);
 
 #define	stdin		(&_iob[0])
 #define	stdout		(&_iob[1])
@@ -97,6 +106,7 @@ extern	struct	_iobuf
 #define	fileno(p)	((uchar)p->_file)
 #define	clrerr(p)	p->_flag &= ~_IOERR
 #define	clreof(p)	p->_flag &= ~_IOEOF
+#define	clearerr(p)	((p)->_flag &= ~(_IOERR|_IOEOF))
 
 extern int	 fclose(FILE *);
 extern int	 fflush(FILE *);
@@ -113,6 +123,7 @@ extern int	 fwrite(void *, unsigned, unsigned, FILE *);
 extern int	 fseek(FILE *, long, int);
 extern int	 rewind(FILE *);
 extern void	 setbuf(FILE *, char *);
+extern void	 perror(char *);
 extern int	 setvbuf(FILE *, char *, int, size_t);
 extern int	 printf(char *, ...);
 extern int	 fprintf(FILE *, char *, ...);
@@ -121,10 +132,15 @@ extern int	 scanf(char *, ...);
 extern int	 fscanf(FILE *, char *, ...);
 extern int	 sscanf(char *, char *, ...);
 extern int	 remove(char *);
+extern int	 rename(char *, char *);
 extern FILE	*fopen(char *, char *);
 extern FILE	*freopen(char *, char *, FILE *);
-extern FILE	*fdopen(int, char *);
+extern FILE	*fdopen(int, char *);	/* adopts an open() descriptor */
+extern FILE	*tmpfile(void);
+extern char	*tmpnam(char *);
 extern long	 ftell(FILE *);
+extern int	 fgetpos(FILE *, fpos_t *);
+extern int	 fsetpos(FILE *, fpos_t *);
 extern char	*fgets(char *, int, FILE *);
 extern char	*_bufallo(void);
 

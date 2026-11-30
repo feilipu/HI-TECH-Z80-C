@@ -10,15 +10,20 @@
 
 extern int	_pnum();
 
-static uchar	ival;
+static int	ival;
 static char *	x;
 static FILE *	ffile;
+static int	nout;
+static char	perr;
 
 static
 pputc(c)
 char	c;
 {
-	putc(c, ffile);
+	if(putc(c, ffile) == EOF)
+		perr = 1;
+	else
+		nout++;
 }
 
 static char *
@@ -37,11 +42,14 @@ register char *		f;
 int *		a;
 {
 	char	c;
-	uchar	fill, left;
+	uchar	fill;
+	int	left, width, prec;
 	unsigned int	i;
-	uchar	base, width, prec, sign;
+	uchar	base, sign;
 	unsigned int	len;
 
+	nout = 0;
+	perr = 0;
 	ffile = file;
 	while(c = *f++)
 		if(c != '%')
@@ -63,6 +71,10 @@ int *		a;
 			} else if(*f == '*') {
 				width = *a++;
 				f++;
+				if(width < 0) {
+					left = 1;
+					width = -width;
+				}
 			}
 			if(*f == '.')
 				if(*++f == '*') {
@@ -81,13 +93,14 @@ int *		a;
 			switch(c = *f++) {
 
 			case 0:
-				return;
+				return perr ? EOF : nout;
 			case 'o':
 			case 'O':
 				base = 8;
 				break;
 			case 'd':
 			case 'D':
+			case 'i':
 				sign = 1;
 				break;
 
@@ -139,4 +152,5 @@ dostring:
 			while(left-- > width)
 				pputc(' ');
 		}
+	return perr ? EOF : nout;
 }

@@ -54,7 +54,12 @@ unsigned nw;
 		sbusy(allocs[0]);
 		sbusy(allocs[1]);
 	}
+	if(nw != 0 && nw + sizeof(struct store)*2 - 1 < nw)
+		return(NULL);
 	nw = ((nw - 1 + sizeof(struct store)*2)/sizeof(struct store)) * sizeof(struct store);
+	/* the BLOCK multiple below wraps when this sum does */
+	if(nw + sizeof(struct store) - 1 + BLOCK < nw)
+		return(NULL);
 	ASSERT(allocp>=allocs && allocp<=alloct);
 	ASSERT(allock());
 	for(p=allocp; ; ) {
@@ -117,6 +122,8 @@ char *ap;
 {
 	register struct store *p;
 
+	if(ap == NULL)
+		return;
 	p = ((struct store *)ap)-1;
 	ASSERT(p>allocs[1].ptr&&p<=alloct);
 	ASSERT(allock());
@@ -135,19 +142,17 @@ unsigned short	nbytes;
 	unsigned short		ons;
 	unsigned short		ns;
 
+	if(p == NULL)
+		return malloc(nbytes);
 	xp = (struct store *)p;
-	ns = (nbytes + sizeof(struct store) - 1)/sizeof(struct store);
 	ons = xp[-1].ptr - xp;
-	if(testbusy(xp[-1]))
-		free((char *)xp);
 	if(!(q = (struct store *)malloc(nbytes)) || q == xp)
 		return (char *)q;
 	ns = q[-1].ptr - q;
 	if(ons > ns)
 		ons = ns;
 	bmove((char *)xp, (char *)q, ons * sizeof(struct store));
-	if(q < xp && q+ns > xp)
-		q[q+ns-xp] = allocx;
+	free((char *)xp);
 	return (char *)q;
 }
 

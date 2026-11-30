@@ -56,8 +56,8 @@ libr
 <creat.obj	\
 <time.obj 	\
 <convtime.obj	\
-<timezone.obj	\
 <mktime.obj	\
+<timezone.obj	\
 <isatty.obj	\
 <cleanup.obj	\
 <close.obj	\
@@ -77,7 +77,9 @@ libr
 <fakecpcln.obj	\
 <sys_err.obj	\
 <memcpy.obj	\
+<memmove.obj	\
 <memcmp.obj	\
+<memchr.obj	\
 <memset.obj	\
 <strftime.obj	\
 <asmod.obj	\
@@ -96,6 +98,7 @@ libr
 <aslsub.obj	\
 <aslxor.obj	\
 <atoi.obj 	\
+<strtol.obj	\
 <atol.obj 	\
 <blkclr.obj	\
 <blkcpy.obj	\
@@ -107,8 +110,12 @@ libr
 <index.obj	\
 <strchr.obj	\
 <qsort.obj	\
+<strdup.obj	\
 <malloc.obj	\
 <max.obj  	\
+<div.obj	\
+<cldiv.obj	\
+<bsearch.obj	\
 <idiv.obj 	\
 <pnum.obj 	\
 <ldiv.obj 	\
@@ -126,7 +133,12 @@ libr
 <shll.obj 	\
 <shlr.obj 	\
 <strcat.obj	\
+<strcoll.obj	\
 <strcmp.obj	\
+<strcspn.obj	\
+<strpbrk.obj	\
+<strspn.obj	\
+<strxfrm.obj	\
 <strcpy.obj	\
 <strlen.obj	\
 <strncat.obj	\
@@ -134,7 +146,6 @@ libr
 <strncpy.obj	\
 <strstr.obj	\
 <strnstr.obj	\
-<strdup.obj	\
 <stricmp.obj	\
 <stristr.obj	\
 <strnicmp.obj	\
@@ -154,6 +165,7 @@ libr
 <longjmp.obj	\
 <lor.obj  	\
 <brelop.obj	\
+<locale.obj	\
 <wrelop.obj	\
 <lrelop.obj	\
 <frelop.obj	\

@@ -16,7 +16,7 @@
 #define	INT_MIN		-32768		/* min for int */
 #define	UINT_MAX	65535		/* unsigned int */
 #define	LONG_MAX	2147483647	/* max value of long */
-#define	LONG_MIN	-2147483648	/* min value */
+#define	LONG_MIN	(-2147483647L - 1)	/* min value */
 #define	ULONG_MAX	4294967295	/* unsigned long */
 
 #endif

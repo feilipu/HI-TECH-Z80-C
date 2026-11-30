@@ -15,6 +15,8 @@ char *_bufallo()
 	freep = pp->link;
     else
 	pp = (union stdbuf *)sbrk(BUFSIZ);
+    if(pp == (union stdbuf *)-1)
+	return (char *)0;
     return pp->bufarea;
 }
 

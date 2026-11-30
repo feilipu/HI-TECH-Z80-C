@@ -31,6 +31,7 @@ c280
 <e:assert.c \
 <e:atoi.as \
 <e:atol.c \
+<e:strtol.c \
 <e:bdos.as \
 <e:bios.as \
 <e:bitfield.as \
@@ -83,6 +84,9 @@ c280
 <e:getsp.as \
 <e:getuid.as \
 <e:getw.c \
+<e:div.c \
+<e:cldiv.c \
+<e:bsearch.c \
 <e:idiv.as \
 <e:imul.as \
 <e:index.as \
@@ -101,6 +105,7 @@ c280
 <e:linc.as \
 <e:llrsh.as \
 <e:lmul.as \
+<e:locale.c \
 <e:longjmp.as \
 <e:lor.as \
 <e:lrelop.as \
@@ -109,7 +114,9 @@ c280
 <e:malloc.c \
 <e:max.as \
 <e:memcmp.c \
+<e:memchr.c \
 <e:memcpy.c \
+<e:memmove.as \
 <e:memset.c \
 <e:mktime.c \
 <e:open.c \
@@ -146,7 +153,12 @@ c280
 <e:stdclean.c \
 <e:strcat.as \
 <e:strchr.as \
+<e:strcoll.c \
 <e:strcmp.as \
+<e:strcspn.c \
+<e:strpbrk.c \
+<e:strspn.c \
+<e:strxfrm.c \
 <e:strcpy.as \
 <e:strdup.c \
 <e:strftime.c \

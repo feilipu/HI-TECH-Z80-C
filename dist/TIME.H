@@ -24,7 +24,7 @@ struct tm {
 typedef int	ptrdiff_t;	/* result type of pointer difference */
 typedef unsigned size_t;	/* type yielded by sizeof */
 #define _STDDEF
-#define offsetof(ty, mem)	((int)&(((ty *)0)->mem))
+#define offsetof(ty, mem)	((unsigned)&(((ty *)0)->mem))
 #endif
 
 extern int	time_zone;	/* minutes WESTWARD of Greenwich */
@@ -32,6 +32,11 @@ extern int	time_zone;	/* minutes WESTWARD of Greenwich */
 				   operating systems like MS-DOS there is
 				   no time zone information available */
 
+typedef	long	clock_t;
+#define	CLOCKS_PER_SEC	1		/* CP/M has no processor-time counter */
+
+extern clock_t	clock(void);		/* returns (clock_t)-1 */
+extern double	difftime(time_t, time_t);
 extern time_t	time(time_t *);		/* seconds since 00:00:00 Jan 1 1970 */
 extern char *	asctime(struct tm *);	/* converts struct tm to ascii time */
 extern char *	ctime(time_t *);	/* current local time in ascii form */
