@@ -441,10 +441,9 @@ which are applicable to generic CP/M as well as MSX.
 
 ```
 STRING.H
-    The header file has been changed to reflect the available
-    functions in LIBC.LIB.  There are still missing routines -
-    namely strcoll() strcspn() strpbrk() and strspn() and these
-    have been commented out for now.
+    The header lists the string functions in LIBC.LIB.  strcoll(),
+    strcspn(), strpbrk(), and strspn() are in the library.
+    See Library repairs, item 20.
 
 strchr() and strrchr()
         char *strchr(char *s, int c)
@@ -467,7 +466,7 @@ strstr(), strnstr(), stristr() and strnistr()
         char *strcasestr(char *t, char *s)
         char *strncasestr(char *t, char *s, unsigned int n)
     These extra functions locate the first occurrence of string s in
-    string t.  The functions strnstr() and strcasestr() read at most
+    string t.  The functions strnstr() and strncasestr() read at most
     n characters from the string t.  The functions strcasestr() and
     strncasestr() use case insensitive comparisons.
     All these functions return a pointer to the first character of
