@@ -9,8 +9,9 @@ libr
 <index.obj inout.obj iregset.obj isalpha.obj isdigit.obj \
 <islower.obj isspace.obj isupper.obj ladd.obj land.obj ldiv.obj \
 <linc.obj llrsh.obj lmul.obj locale.obj longjmp.obj lor.obj lrelop.obj \
-<lsub.obj lxor.obj malloc.obj max.obj memcmp.obj memchr.obj <memcpy.obj memmove.obj \
-<memset.obj pnum.obj qsort.obj rand.obj rcsv.obj \
+<lsub.obj lxor.obj strdup.obj malloc.obj max.obj memcmp.obj memchr.obj <memcpy.obj memmove.obj \
+<memset.obj pnum.obj qsort.obj rand.obj strftime.obj strtok.obj strstr.obj strnstr.obj \
+<stricmp.obj stristr.obj strnistr.obj strnicmp.obj rcsv.obj \
 <rindex.obj sbrk.obj shar.obj shll.obj shlr.obj strcat.obj \
 <strchr.obj strcoll.obj strcmp.obj strcspn.obj strpbrk.obj strspn.obj strxfrm.obj strcpy.obj strlen.obj strncat.obj \
 <strncmp.obj strncpy.obj strrchr.obj swap.obj tolower.obj \

@@ -1996,3 +1996,4 @@ repair to this list.
 38. atof accepts a leading plus.
 39. strftime of a zero size returns 0 and writes nothing.
 40. perror skips an empty prefix and uses strerror for a bad errno.
+41. RELIBGEN names the v3.09-4 string modules. strdup stays ahead of malloc.
