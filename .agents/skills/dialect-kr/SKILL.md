@@ -61,7 +61,7 @@ These are C89 or later names the headers declare and the CP/M build does not pro
 | `string.h` | `memmove`, `memchr`, `strerror`, `strcoll`, `strcspn`, `strpbrk`, `strspn`, and `strxfrm` are in the CP/M library (`library-gen`) |
 | `stdlib.h` | `system`. C89 `div`, `ldiv`, `bsearch`, `atexit`, `strtol`, `strtoul`, and `strtod` are in the library. `strtod` is in `LIBF`. The helper `ldiv` in `gen/IDIV.AS` is still unsigned 16-bit divide and has no underscore |
 | `stdio.h` | `fdopen` adopts an `open` descriptor. `clearerr`, `vfprintf`, `vsprintf`, `fgetpos`, `fsetpos`, `tmpfile`, and `tmpnam` are in the library. `rename` is declared here; the body is `cpm/RENAME.C` |
-| `stdint.h` | `intptr_t` is `unsigned short`. That header is a later graft. Do not treat it as K&R |
+| `stdint.h` | `intptr_t` is `int`. The old typedef was `unsigned short`, so a pointer at `0x8000` compared greater than 0. The header is a later graft. Do not treat it as K&R |
 | `limits.h` | `LONG_MIN` is `(-2147483647L - 1)`. The old spelling `-2147483648` compiled as 0 |
 | `locale.h` | `setlocale` and `localeconv` are the C locale only (`library-gen`). No other locale |
 

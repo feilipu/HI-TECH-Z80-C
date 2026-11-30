@@ -1987,3 +1987,4 @@ repair to this list.
 29. 2026-11-30. offsetof casts to unsigned. An offset of 32768 was -32768.
 30. 2026-11-30. va_start steps a char parameter by an int. A long and a pointer were already right.
 31. 2026-11-30. The gen rebuild lists name the v3.09-4 string modules. strdup stays ahead of malloc.
+32. 2026-11-30. intptr_t is int. The unsigned typedef treated a pointer at 0x8000 as positive.
