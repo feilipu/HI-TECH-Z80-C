@@ -28,7 +28,7 @@ The linker scans a library once. A module that calls another library function ha
 
 | Script | What it builds |
 |--------|----------------|
-| `gen/BUILDGEN.SUB`, `gen/MAKEFILE` | Original `gen/` modules through `xtoi.as`, plus `locale.c`. Drops the v3.09-4 string modules (`library-gen`) |
+| `gen/BUILDGEN.SUB`, `gen/MAKEFILE` | `gen/` modules through `xtoi.as`, plus `locale.c` and the v3.09-4 string modules. `strdup` is ahead of `malloc` (`library-gen`) |
 | `stdio/COMPLIBC.SUB`, `stdio/C280LIBC.SUB` | Compile the full library, including those modules |
 | `stdio/MAKELIBC.SUB`, `stdio/M280LIBC.SUB` | Link the corresponding objects |
 | `cpm/` makefile | CRT and BDOS objects |

@@ -87,8 +87,8 @@ These were read and match their comments: `strcpy`, `strcat`, `strlen` (pop argu
 
 ## Rebuild
 
-`gen/MAKEFILE` and `gen/BUILDGEN.SUB` stop at `xtoi.as`. They omit `stricmp.as`, `strnicmp.as`, `strftime.c`, `strdup.c`, `strtok.c`, `strstr.c`, `strnstr.c`, `stristr.c`, `strnistr.c`. A library built only from those two files drops the functions the headers declare.
+`gen/MAKEFILE` and `gen/BUILDGEN.SUB` name `stricmp.as`, `strnicmp.as`, `strftime.c`, `strdup.c`, `strtok.c`, `strstr.c`, `strnstr.c`, `stristr.c`, and `strnistr.c`. `strdup` calls `malloc`, `strlen`, and `strcpy`, so it is ahead of `malloc`. `strnicmp` calls `rcsv`. `stristr` and `strnistr` call `toupper`. Those three sit ahead of `csv`. `strftime` calls only its own `strfmt`.
 
-`stdio/COMPLIBC.SUB` and `stdio/C280LIBC.SUB` compile those modules. `stdio/MAKELIBC.SUB` and `stdio/M280LIBC.SUB` link the objects. `dist/LIBC.LIB` contains `_strtok`, `_strcasecmp`, `strftime`, and `strdup`, so the shipped library was not built from `BUILDGEN.SUB` alone.
+`stdio/COMPLIBC.SUB` and `stdio/C280LIBC.SUB` still compile the full library. `stdio/MAKELIBC.SUB` and `stdio/M280LIBC.SUB` link it. Do not delete those scripts. `dist/LIBC.LIB` contains `_strtok`, `_strcasecmp`, `strftime`, and `strdup`.
 
 `STRSTR.C`, `STRDUP.C`, `STRFTIME.C`, and the `strn*` variants were not line-audited.
