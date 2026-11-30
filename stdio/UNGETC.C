@@ -13,8 +13,7 @@ register FILE *	stream;
 		return(EOF);
 	if(stream->_ptr == stream->_base)
 		stream->_ptr++;
-	else
-		stream->_cnt++;
+	stream->_cnt++;
 	*--stream->_ptr = c;
 	return(c);
 }

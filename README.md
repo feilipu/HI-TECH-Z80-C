@@ -1999,3 +1999,4 @@ repair to this list.
 41. RELIBGEN names the v3.09-4 string modules. strdup stays ahead of malloc.
 42. pow sets EDOM when the base is 0 and the exponent is not positive.
 43. strftime %x prints the day and month names.
+44. ungetc after fseek keeps the pushed character.

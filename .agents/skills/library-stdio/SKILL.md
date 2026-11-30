@@ -26,6 +26,8 @@ On the Z80, `dist/STDIO.H` sets `BUFSIZ` to 512 and `_NFILE` to 8. `_iob` is tha
 
 `setvbuf` with `_IONBF` clears `_base`, `_ptr`, and `_size`, and sets `_IONBF`. `setbuf(f, 0)` takes that path. The old body left `_size` at `BUFSIZ`, so `fputc` stored through address 0 and the file stayed empty while `fputc` returned the character. After `libr r`, `setbuf(f, 0)` then `fputc('A', f)` wrote that byte. `_flsbuf` already writes one byte when `_size` is 0.
 
+`stdio/UNGETC.C` pushes one character. When `_ptr` is already `_base`, it steps the pointer forward, stores the character, and increments `_cnt`. The old body skipped that increment, so `fseek` to the start, `ungetc('X')`, then `fgetc` returned the file's first byte and the pushed character was gone. After `libr r` the same program returned 42: the first read was `X` and the next was `A`.
+
 `stdio/BUF.C` `_bufallo` returns NULL when `sbrk` returns -1 (`gen/SBRK.AS`). `setvbuf` then returns -1. The old body handed back `(char *)-1`, and `setvbuf` treated that pointer as a buffer: with the heap full, ticks status was 4 and `stdout->_base` was `(char *)-1`. The same program after `libr r` returned 42. `fopen` of a new file still succeeded before the heap was full. `freopen` maps a null buffer onto the existing `(char *)-1` failure path. `_flsbuf` treats a null buffer as no buffer. A user buffer that replaces a library buffer is passed to `_buffree` first. `_IOMYBUF` set still means the user owns the buffer.
 
 ## Not the bug
