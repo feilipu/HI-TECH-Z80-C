@@ -1998,3 +1998,4 @@ repair to this list.
 40. perror skips an empty prefix and uses strerror for a bad errno.
 41. RELIBGEN names the v3.09-4 string modules. strdup stays ahead of malloc.
 42. pow sets EDOM when the base is 0 and the exponent is not positive.
+43. strftime %x prints the day and month names.

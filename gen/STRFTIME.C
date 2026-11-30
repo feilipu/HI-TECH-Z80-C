@@ -210,7 +210,7 @@ size_t strftime(char *s, size_t maxs, char *f, struct tm *t)
                         break;
 
                   case 'x' :
-                        strfmt(r, "%3s %3s %2 %4", aday[t->tm_wday],
+                        strfmt(r, "%0 %0 %2 %4", aday[t->tm_wday],
                               amonth[t->tm_mon], t->tm_mday, t->tm_year+1900);
                         break;
 
