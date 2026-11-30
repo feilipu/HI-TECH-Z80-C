@@ -22,6 +22,8 @@ On the Z80, `dist/STDIO.H` sets `BUFSIZ` to 512 and `_NFILE` to 8. `_iob` is tha
 
 `fgets(s, 1, f)` stores a NUL and returns `s`. The old body decremented `n` to 0, skipped the loop, and returned NULL because nothing was stored (ticks status 4). The same program after `libr r` returned 42: the buffer was empty, the following `fgets` still read the line, and an immediate EOF still returned NULL. The `--n` guard still stops a write past the buffer. A count below 1 is unchanged.
 
+`setvbuf` with `_IONBF` clears `_base`, `_ptr`, and `_size`, and sets `_IONBF`. `setbuf(f, 0)` takes that path. The old body left `_size` at `BUFSIZ`, so `fputc` stored through address 0 and the file stayed empty while `fputc` returned the character. After `libr r`, `setbuf(f, 0)` then `fputc('A', f)` wrote that byte. `_flsbuf` already writes one byte when `_size` is 0.
+
 `stdio/BUF.C` `_bufallo` returns NULL when `sbrk` returns -1 (`gen/SBRK.AS`). `setvbuf` then returns -1. The old body handed back `(char *)-1`, and `setvbuf` treated that pointer as a buffer: with the heap full, ticks status was 4 and `stdout->_base` was `(char *)-1`. The same program after `libr r` returned 42. `fopen` of a new file still succeeded before the heap was full. `freopen` maps a null buffer onto the existing `(char *)-1` failure path. `_flsbuf` treats a null buffer as no buffer. A user buffer that replaces a library buffer is passed to `_buffree` first. `_IOMYBUF` set still means the user owns the buffer.
 
 ## Not the bug

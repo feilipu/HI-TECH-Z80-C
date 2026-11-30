@@ -1989,3 +1989,4 @@ repair to this list.
 31. The gen rebuild lists name the v3.09-4 string modules. strdup stays ahead of malloc.
 32. intptr_t is int. The unsigned typedef treated a pointer at 0x8000 as positive.
 33. malloc rejects a rounded size whose BLOCK multiple would wrap.
+34. setbuf(f, 0) clears the buffer size, so fputc does not store through address 0.

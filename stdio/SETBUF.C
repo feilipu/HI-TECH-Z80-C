@@ -21,6 +21,7 @@ setvbuf(register FILE * stream, register char * buf, int mode, size_t size)
 		if(!(stream->_flag & _IOMYBUF) && stream->_base)
 			_buffree(stream->_base);
 		stream->_base = stream->_ptr = 0;
+		stream->_size = 0;
 		stream->_flag &= ~(_IOMYBUF|_IOLBF);
 		stream->_flag |= _IONBF;
 		break;
