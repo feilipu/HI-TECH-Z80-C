@@ -2006,3 +2006,4 @@ repair to this list.
 48. printf field width is an int. A negative star width is left justification.
 49. printf and fprintf return the number of characters written.
 50. fflush of a null stream flushes streams that have unwritten output.
+51. strerror names a domain error and a range error.

@@ -1,3 +1,5 @@
+#include	<errno.h>
+
 int     errno;
 
 static char uerr[]="Unknown error";
@@ -34,6 +36,10 @@ char *
 strerror(err)
 int	err;
 {
+	if(err == EDOM)
+		return "Domain error";
+	if(err == ERANGE)
+		return "Range error";
 	if(err < 0 || err >= sys_ner)
 		return uerr;
 	return sys_err[err];
