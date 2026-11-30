@@ -2005,3 +2005,4 @@ repair to this list.
 47. scanf %i reads decimal, octal, or hexadecimal.
 48. printf field width is an int. A negative star width is left justification.
 49. printf and fprintf return the number of characters written.
+50. fflush of a null stream flushes streams that have unwritten output.
