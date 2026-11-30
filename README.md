@@ -1993,3 +1993,4 @@ repair to this list.
 35. strdup is ahead of malloc, strcpy, and strlen. A program that calls only strdup can link.
 36. mktime is ahead of timezone. A program that calls only mktime can link.
 37. atol, atof, and strtod classify a byte as unsigned char.
+38. atof accepts a leading plus.

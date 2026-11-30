@@ -18,7 +18,8 @@ register char *	s;
 	if(*s == '-') {
 		s++;
 		sign = 1;
-	}
+	} else if(*s == '+')
+		s++;
 	l = 0;
 	exp = 0;
 	while(isdigit((unsigned char)*s))
