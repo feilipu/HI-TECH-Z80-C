@@ -1956,35 +1956,35 @@ Corrections in dist/LIBC.LIB and z280dist/LIB280C.LIB.  Each one was proved
 under z88dk-ticks before the library module was replaced.  Append the next
 repair to this list.
 
-1. 2026-11-30. memcpy returns the destination.
-2. 2026-11-30. memcmp compares bytes as unsigned char.
-3. 2026-11-30. strtok is the two-argument C89 function. tokscan keeps the old four-argument copier.
-4. 2026-11-30. gets strips a newline only.
-5. 2026-11-30. realloc allocates the new block first.
-6. 2026-11-30. free(NULL) does nothing.
-7. 2026-11-30. setvbuf rejects an sbrk failure.
-8. 2026-11-30. calloc rejects a product that does not fit in unsigned.
-9. 2026-11-30. malloc rejects a request the rounding would wrap.
-10. 2026-11-30. qsort indexes the pivot without a signed overflow.
-11. 2026-11-30. ctype classifies values 128..255 as controls.
-12. 2026-11-30. isprint is false for the space controls.
-13. 2026-11-30. fgets of one byte returns the empty string.
-14. 2026-11-30. FLT_EPSILON and DBL_EPSILON are 1.19209290e-07.
-15. 2026-11-30. atoi and atol skip every isspace character.
-16. 2026-11-30. index and rindex find the terminator the way strchr and strrchr do.
-17. 2026-11-30. labs returns the absolute value of a long.
-18. 2026-11-30. memmove copies an overlap and returns the destination.
-19. 2026-11-30. memchr scans unsigned bytes. strerror uses the CP/M error table.
-20. 2026-11-30. strcoll, strxfrm, strcspn, strpbrk, and strspn follow the C locale.
-21. 2026-11-30. div and ldiv divide toward zero. bsearch and atexit are in the library.
-22. 2026-11-30. strtol, strtoul, and strtod clamp on overflow. strtod is in LIBF.
-23. 2026-11-30. clearerr, fdopen, vfprintf, vsprintf, fgetpos, and tmpfile.
-24. 2026-11-30. clock returns -1. difftime returns the difference as a double.
-25. 2026-11-30. errno.h defines EDOM and ERANGE. sqrt, log, asin, and pow set errno.
-26. 2026-11-30. setlocale accepts "C" and "". localeconv returns the C locale.
-27. 2026-11-30. printf %i and scanf %u. scanf %s reads a token longer than 255 characters.
-28. 2026-11-30. LONG_MIN is (-2147483647L - 1). The old spelling was 0.
-29. 2026-11-30. offsetof casts to unsigned. An offset of 32768 was -32768.
-30. 2026-11-30. va_start steps a char parameter by an int. A long and a pointer were already right.
-31. 2026-11-30. The gen rebuild lists name the v3.09-4 string modules. strdup stays ahead of malloc.
-32. 2026-11-30. intptr_t is int. The unsigned typedef treated a pointer at 0x8000 as positive.
+1. memcpy returns the destination.
+2. memcmp compares bytes as unsigned char.
+3. strtok is the two-argument C89 function. tokscan keeps the old four-argument copier.
+4. gets strips a newline only.
+5. realloc allocates the new block first.
+6. free(NULL) does nothing.
+7. setvbuf rejects an sbrk failure.
+8. calloc rejects a product that does not fit in unsigned.
+9. malloc rejects a request the rounding would wrap.
+10. qsort indexes the pivot without a signed overflow.
+11. ctype classifies values 128..255 as controls.
+12. isprint is false for the space controls.
+13. fgets of one byte returns the empty string.
+14. FLT_EPSILON and DBL_EPSILON are 1.19209290e-07.
+15. atoi and atol skip every isspace character.
+16. index and rindex find the terminator the way strchr and strrchr do.
+17. labs returns the absolute value of a long.
+18. memmove copies an overlap and returns the destination.
+19. memchr scans unsigned bytes. strerror uses the CP/M error table.
+20. strcoll, strxfrm, strcspn, strpbrk, and strspn follow the C locale.
+21. div and ldiv divide toward zero. bsearch and atexit are in the library.
+22. strtol, strtoul, and strtod clamp on overflow. strtod is in LIBF.
+23. clearerr, fdopen, vfprintf, vsprintf, fgetpos, and tmpfile.
+24. clock returns -1. difftime returns the difference as a double.
+25. errno.h defines EDOM and ERANGE. sqrt, log, asin, and pow set errno.
+26. setlocale accepts "C" and "". localeconv returns the C locale.
+27. printf %i and scanf %u. scanf %s reads a token longer than 255 characters.
+28. LONG_MIN is (-2147483647L - 1). The old spelling was 0.
+29. offsetof casts to unsigned. An offset of 32768 was -32768.
+30. va_start steps a char parameter by an int. A long and a pointer were already right.
+31. The gen rebuild lists name the v3.09-4 string modules. strdup stays ahead of malloc.
+32. intptr_t is int. The unsigned typedef treated a pointer at 0x8000 as positive.
