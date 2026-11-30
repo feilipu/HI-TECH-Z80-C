@@ -43,6 +43,8 @@ On CP/M Plus, A = 0xFF with an extended error in B is not a universal error. Fun
 
 `cpm/TIME.C` reads the CP/M date with BDOS function `CPMGDAT` and converts it through `convtime`. `clock` is in that file. CP/M has no processor-time counter, so `clock` returns `(clock_t)-1`. `CLOCKS_PER_SEC` is 1. `difftime` is in `float/DIFFTIME.C` (`library-float`) because it calls `altof`.
 
+`cpm/MKTIME.C` normalizes `tm_sec`, `tm_min`, `tm_hour`, `tm_mday`, and `tm_mon` into range, then sets `tm_yday` and `tm_wday`. `tm_wday` uses the same `(days + 4) % 7` count as `gmtime`, with Sunday as 0. The old body left the caller's `tm_wday` and `tm_yday` alone, and a month past December indexed past `monthDays`. `timezone` stays after `mktime` in the library. After `libr r`, 2 January 1970 was 86400 with `tm_wday` 5 and `tm_yday` 1, month 12 of 1970 became 1 January 1971, and day 0 of January 1970 became 31 December 1969.
+
 ## Signals
 
 `cpm/SIGNAL.C`: only `SIGINT` is accepted. Any other signal returns `(signal_t)-1`. `SIG_DFL` exits with `-SIGINT`. `SIG_IGN` returns. `_sigchk` polls BDOS console status and runs only from `cpm/READ.C` and `cpm/WRITE.C`. It is not an asynchronous interrupt. `signal_t` is `void *`. `NSIG` is 1 outside `#ifdef unix`.

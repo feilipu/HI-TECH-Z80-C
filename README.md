@@ -2000,3 +2000,4 @@ repair to this list.
 42. pow sets EDOM when the base is 0 and the exponent is not positive.
 43. strftime %x prints the day and month names.
 44. ungetc after fseek keeps the pushed character.
+45. mktime normalizes the fields and sets the weekday and yearday.
