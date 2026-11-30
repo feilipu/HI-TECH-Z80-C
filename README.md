@@ -1991,3 +1991,4 @@ repair to this list.
 33. malloc rejects a rounded size whose BLOCK multiple would wrap.
 34. setbuf(f, 0) clears the buffer size, so fputc does not store through address 0.
 35. strdup is ahead of malloc, strcpy, and strlen. A program that calls only strdup can link.
+36. mktime is ahead of timezone. A program that calls only mktime can link.

@@ -56,8 +56,8 @@ libr
 <creat.obj	\
 <time.obj 	\
 <convtime.obj	\
-<timezone.obj	\
 <mktime.obj	\
+<timezone.obj	\
 <isatty.obj	\
 <cleanup.obj	\
 <close.obj	\
