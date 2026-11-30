@@ -33,7 +33,7 @@ The linker scans a library once. A module that calls another library function ha
 | `stdio/MAKELIBC.SUB`, `stdio/M280LIBC.SUB` | Link the corresponding objects |
 | `cpm/` makefile | CRT and BDOS objects |
 
-`zas` flags are in `tool-zas`. The librarian is `dist/LIBR.COM`. A same-name replace is `libr r libc.lib module.obj`. `libr d` then `libr r` drops one name and adds another, which is what `cpm/BDOS.AS` does for `bdoshl.obj` and `bdos.obj`. Delete plus replace of the same name writes past the library's `0x1A` padding.
+`zas` flags are in `tool-zas`. The librarian is `dist/LIBR.COM`. A same-name replace is `libr r libc.lib module.obj`. `libr d` then `libr r` drops one name and adds another, which is what `cpm/BDOS.AS` does for `bdoshl.obj` and `bdos.obj`. Delete plus replace of the same name writes past the library's `0x1A` padding. `stdio/M280LIBC.SUB` used to name `close.obj` twice. The linker keeps the first. The script names it once, and `z280dist/LIB280C.LIB` has that one module. The kept object matches the `libr x` extract, and the tail is still `0x1A`.
 
 Headers ship in `dist/`, not beside the `.C` files. `_HTC_VERSION` in `dist/STDIO.H` is `3.09-21`.
 

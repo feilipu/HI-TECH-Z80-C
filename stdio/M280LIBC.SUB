@@ -62,7 +62,6 @@ libr
 <timezone.obj	\
 <isatty.obj	\
 <cleanup.obj	\
-<close.obj	\
 <unlink.obj	\
 <dup.obj	\
 <execl.obj	\
