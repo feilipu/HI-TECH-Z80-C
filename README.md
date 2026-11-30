@@ -1995,3 +1995,4 @@ repair to this list.
 37. atol, atof, and strtod classify a byte as unsigned char.
 38. atof accepts a leading plus.
 39. strftime of a zero size returns 0 and writes nothing.
+40. perror skips an empty prefix and uses strerror for a bad errno.

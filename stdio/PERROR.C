@@ -1,8 +1,7 @@
 #include	<stdio.h>
+#include	<string.h>
 
 extern	int	errno;
-extern	char *	sys_err[];
-extern	int	sys_ner;
 
 static void ps(char *s)
 {
@@ -12,11 +11,10 @@ static void ps(char *s)
 
 void perror(char *s)
 {
-    ps(s);
-    putc(':', stderr);
-    if (errno < sys_ner)
-        ps(sys_err[errno]);
-    else
-        ps("Unknown error");
+    if(s && *s) {
+        ps(s);
+        ps(": ");
+    }
+    ps(strerror(errno));
     putc('\n', stderr);
 }

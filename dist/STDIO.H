@@ -123,6 +123,7 @@ extern int	 fwrite(void *, unsigned, unsigned, FILE *);
 extern int	 fseek(FILE *, long, int);
 extern int	 rewind(FILE *);
 extern void	 setbuf(FILE *, char *);
+extern void	 perror(char *);
 extern int	 setvbuf(FILE *, char *, int, size_t);
 extern int	 printf(char *, ...);
 extern int	 fprintf(FILE *, char *, ...);
