@@ -42,7 +42,7 @@ On the Z80, `dist/STDIO.H` sets `BUFSIZ` to 512 and `_NFILE` to 8. `_iob` is tha
 
 `fdopen` is in `stdio/FOPEN.C`. It adopts the descriptor `open` or `creat` already stores in `_file`. It does not open, create, or truncate. A null return leaves that descriptor open. Append mode seeks to the end, the same as `freopen`.
 
-`vfprintf` is in `stdio/FPRINTF.C` and `vsprintf` is in `stdio/SPRINTF.C`. `va_start` stores the address of the first varying argument, stepping at least an `int` (`dialect-kr`). The wrapper passes that pointer to `_doprnt`. `_doprnt` was not rewritten. Its return value is not a count; `vsprintf` returns the pointer difference, as `sprintf` does.
+`vfprintf` is in `stdio/FPRINTF.C` and `vsprintf` is in `stdio/SPRINTF.C`. `va_start` stores the address of the first varying argument, stepping at least an `int` (`dialect-kr`). The wrapper passes that pointer to `_doprnt`. `printf` and `fprintf` return that count. `vsprintf` returns the pointer difference, as `sprintf` does.
 
 `fgetpos` and `fsetpos` are in `stdio/FSEEK.C`. `fpos_t` is `long`. They call `ftell` and `fseek`.
 
@@ -56,4 +56,4 @@ A program that called the missing names used to fail the link (`_fdopen`, `_tmpn
 
 `stdio/DOSCAN.C` and `float/DOSCAN.C` handle `d`, `u`, `o`, `x`, `s`, `c`, and `l`. The float copy also handles `f`. `%h` changes nothing, because `short` is `int`. A leading `+` is accepted on an integer conversion, the same way `-` is. `sscanf("+12", "%d")` used to assign nothing. After `libr r` it assigned 12, with `LIBC` and again with `-LF`. `%i` is base 0: a leading `0x` is hex when a hex digit follows, and a leading `0` is octal. `sscanf("010", "%i")` is 8 and `sscanf("0x10", "%i")` is 16. `sscanf("0x", "%i")` is 0 and leaves the `x`. There is no `%p`, `%n`, or scan set. `%s` still stops when the character equals the next character of the format. The field width was a `char`, so an unlimited `%s` stopped after 256 characters. It is an `int`. A program returned 70: `%i` printed `i`, `%u` assigned nothing, and a 300-character `%s` was short. `%d`, `%5s`, and a negative `%d` were already right. The same program returned 42 with `LIBC` and again with `-LF`.
 
-`_doprnt` still returns no count. Do not make it re-entrant.
+`_doprnt` counts characters in `pputc` and returns that count, or `EOF` when `putc` fails. `printf("hi")` used to return an indeterminate value (ticks status 1). After `libr r` it returned 2, with `LIBC` and again with `-LF`. The count is a static, so a printf that re-enters printf still corrupts the outer call. Do not make it re-entrant.

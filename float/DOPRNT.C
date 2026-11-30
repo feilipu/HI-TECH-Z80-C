@@ -9,6 +9,8 @@
 static int	ival;
 static char *	x;
 static FILE *	ffile;
+static int	nout;
+static char	perr;
 extern int	atoi(char *);
 extern int	strlen(char *);
 
@@ -16,7 +18,10 @@ static
 pputc(c)
 int	c;
 {
-	putc(c, ffile);
+	if(putc(c, ffile) == EOF)
+		perr = 1;
+	else
+		nout++;
 }
 
 static char *
@@ -42,6 +47,8 @@ int *		a;
 	uchar	ftype;
 	extern	short _pnum(), _fnum();
 
+	nout = 0;
+	perr = 0;
 	ffile = file;
 	while(c = *f++)
 		if(c != '%')
@@ -86,7 +93,7 @@ int *		a;
 			switch(c = *f++) {
 
 			case 0:
-				return;
+				return perr ? EOF : nout;
 			case 'o':
 			case 'O':
 				base = 8;
@@ -170,4 +177,5 @@ dostring:
 			while(left-- > width)
 				pputc(' ');
 		}
+	return perr ? EOF : nout;
 }

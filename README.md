@@ -2004,3 +2004,4 @@ repair to this list.
 46. scanf accepts a leading plus.
 47. scanf %i reads decimal, octal, or hexadecimal.
 48. printf field width is an int. A negative star width is left justification.
+49. printf and fprintf return the number of characters written.

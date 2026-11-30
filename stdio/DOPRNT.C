@@ -13,12 +13,17 @@ extern int	_pnum();
 static int	ival;
 static char *	x;
 static FILE *	ffile;
+static int	nout;
+static char	perr;
 
 static
 pputc(c)
 char	c;
 {
-	putc(c, ffile);
+	if(putc(c, ffile) == EOF)
+		perr = 1;
+	else
+		nout++;
 }
 
 static char *
@@ -43,6 +48,8 @@ int *		a;
 	uchar	base, sign;
 	unsigned int	len;
 
+	nout = 0;
+	perr = 0;
 	ffile = file;
 	while(c = *f++)
 		if(c != '%')
@@ -86,7 +93,7 @@ int *		a;
 			switch(c = *f++) {
 
 			case 0:
-				return;
+				return perr ? EOF : nout;
 			case 'o':
 			case 'O':
 				base = 8;
@@ -145,4 +152,5 @@ dostring:
 			while(left-- > width)
 				pputc(' ');
 		}
+	return perr ? EOF : nout;
 }
