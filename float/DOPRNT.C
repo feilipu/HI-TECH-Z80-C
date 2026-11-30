@@ -6,7 +6,7 @@
  *	doprnt for 8086
  */
 
-static uchar	ival;
+static int	ival;
 static char *	x;
 static FILE *	ffile;
 extern int	atoi(char *);
@@ -34,10 +34,11 @@ FILE *	file;
 register char *		f;
 int *		a;
 {
-	char	c, prec;
-	uchar	fill, left;
+	char	c;
+	uchar	fill;
+	int	left, width, prec;
 	unsigned int i, len;
-	uchar	base, width, sign;
+	uchar	base, sign;
 	uchar	ftype;
 	extern	short _pnum(), _fnum();
 
@@ -63,6 +64,10 @@ int *		a;
 			} else if(*f == '*') {
 				width = *a++;
 				f++;
+				if(width < 0) {
+					left = 1;
+					width = -width;
+				}
 			}
 			if(*f == '.')
 				if(*++f == '*') {

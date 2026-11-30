@@ -2002,3 +2002,5 @@ repair to this list.
 44. ungetc after fseek keeps the pushed character.
 45. mktime normalizes the fields and sets the weekday and yearday.
 46. scanf accepts a leading plus.
+47. scanf %i reads decimal, octal, or hexadecimal.
+48. printf field width is an int. A negative star width is left justification.

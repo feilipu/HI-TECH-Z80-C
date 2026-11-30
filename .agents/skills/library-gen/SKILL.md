@@ -92,3 +92,5 @@ These were read and match their comments: `strcpy`, `strcat`, `strlen` (pop argu
 `stdio/COMPLIBC.SUB` and `stdio/C280LIBC.SUB` still compile the full library. `stdio/MAKELIBC.SUB` and `stdio/M280LIBC.SUB` link it. `stdio/RELIBGEN.SUB` names the same v3.09-4 modules. `strdup` is before `malloc` there. `stristr` and `strnistr` are before `toupper`, and `strnicmp` is before `rcsv`. Do not delete those scripts. `dist/LIBC.LIB` contains `_strtok`, `_strcasecmp`, `strftime`, and `strdup`.
 
 `STRSTR.C`, `STRDUP.C`, `STRFTIME.C`, and the `strn*` variants were not line-audited.
+
+`gen/PNUM.C` prints an integer for `_doprnt`. The width and the precision are `int`. They were `char`, so a width above 127 was truncated before the padding loop. `NDIG` is still 30.

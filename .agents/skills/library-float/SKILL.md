@@ -32,6 +32,6 @@ Under `#if z80` in `dist/FLOAT.H`, `FLT_EPSILON` and `DBL_EPSILON` are `1.192092
 
 `float/DIFFTIME.C` is `difftime`. It returns `(double)(t1 - t0)`, which calls `altof` in `float/LTOF.AS`. `-LF` is scanned before `LIBC`, so this module is in `LIBF` and ahead of `ltof`. `clock` stays in `LIBC` and does not need `-LF`.
 
-`float/DOPRNT.C` is the `_doprnt` that `-LF` selects, because `LIBF` is scanned first. It adds `e`, `f`, and `g` to the integer conversions. `%i` is the same path as `%d`. `float/DOSCAN.C` adds `%f` and `%u`. Its field width is an `int`, so an unlimited `%s` is not cut at 256. The `e`/`f`/`g` conversion itself was not rewritten (`library-stdio`).
+`float/DOPRNT.C` is the `_doprnt` that `-LF` selects, because `LIBF` is scanned first. It adds `e`, `f`, and `g` to the integer conversions. `%i` is the same path as `%d`. The width and precision are `int`, and a negative `*` width is left justification. `float/FNUM.C` takes that width as an `int`. `float/DOSCAN.C` adds `%f` and `%u`. Its field width is an `int`, so an unlimited `%s` is not cut at 256. The `e`/`f`/`g` conversion itself was not rewritten (`library-stdio`).
 
 `math.h` declares `sin`, `cos`, `tan`, `log`, `pow`, `exp`, and the rest. Those files were not audited. Do not claim they set `errno`.

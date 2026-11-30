@@ -10,7 +10,7 @@
 
 extern int	_pnum();
 
-static uchar	ival;
+static int	ival;
 static char *	x;
 static FILE *	ffile;
 
@@ -37,9 +37,10 @@ register char *		f;
 int *		a;
 {
 	char	c;
-	uchar	fill, left;
+	uchar	fill;
+	int	left, width, prec;
 	unsigned int	i;
-	uchar	base, width, prec, sign;
+	uchar	base, sign;
 	unsigned int	len;
 
 	ffile = file;
@@ -63,6 +64,10 @@ int *		a;
 			} else if(*f == '*') {
 				width = *a++;
 				f++;
+				if(width < 0) {
+					left = 1;
+					width = -width;
+				}
 			}
 			if(*f == '.')
 				if(*++f == '*') {
