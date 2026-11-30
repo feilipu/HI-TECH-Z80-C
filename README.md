@@ -2001,3 +2001,4 @@ repair to this list.
 43. strftime %x prints the day and month names.
 44. ungetc after fseek keeps the pushed character.
 45. mktime normalizes the fields and sets the weekday and yearday.
+46. scanf accepts a leading plus.

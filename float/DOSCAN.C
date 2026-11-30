@@ -207,7 +207,8 @@ loop:
 			if(ch == '-') {
 				sign++;
 				ch = getc(fp);
-			}
+			} else if(ch == '+')
+				ch = getc(fp);
 			if(range(ch, base) == -1) {
 				ungetc(ch, fp);
 				return n ? n : feof(fp) ? EOF : 0;
