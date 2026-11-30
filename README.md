@@ -1988,3 +1988,4 @@ repair to this list.
 30. va_start steps a char parameter by an int. A long and a pointer were already right.
 31. The gen rebuild lists name the v3.09-4 string modules. strdup stays ahead of malloc.
 32. intptr_t is int. The unsigned typedef treated a pointer at 0x8000 as positive.
+33. malloc rejects a rounded size whose BLOCK multiple would wrap.

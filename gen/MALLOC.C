@@ -57,6 +57,9 @@ unsigned nw;
 	if(nw != 0 && nw + sizeof(struct store)*2 - 1 < nw)
 		return(NULL);
 	nw = ((nw - 1 + sizeof(struct store)*2)/sizeof(struct store)) * sizeof(struct store);
+	/* the BLOCK multiple below wraps when this sum does */
+	if(nw + sizeof(struct store) - 1 + BLOCK < nw)
+		return(NULL);
 	ASSERT(allocp>=allocs && allocp<=alloct);
 	ASSERT(allock());
 	for(p=allocp; ; ) {
