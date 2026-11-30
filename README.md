@@ -11,7 +11,7 @@ ZXCC[^3].
 Each release is a consolidated milestone with various updates and
 patches applied.  You should read this README.md file for details.
 
-The latest release is V3.09-21 (see Modification History below).
+The latest release is V3.09-21a (see Modification History below).
 
 If you only wish to download the latest binary distribution, download
 it from
@@ -443,7 +443,7 @@ which are applicable to generic CP/M as well as MSX.
 STRING.H
     The header lists the string functions in LIBC.LIB.  strcoll(),
     strcspn(), strpbrk(), and strspn() are in the library.
-    See Library repairs, item 20.
+    See LIBRARY-REPAIRS.md, repair 20.
 
 strchr() and strrchr()
         char *strchr(char *s, int c)
@@ -486,7 +486,7 @@ strtok()
     resumes after the token just returned.  Leading delimiters are skipped
     and the token is terminated in place.  The March 2020 note described a
     four-argument copier.  That body remains available as tokscan().
-    See Library repairs, item 3.
+    See LIBRARY-REPAIRS.md, repair 3.
 
 TIME.H
     Now includes a prototype for strftime() - see below.
@@ -1949,62 +1949,12 @@ provider to be able to post messages.
 
 Tony Nicholson, Monday 02-Nov-2026
 
-## Library repairs
+## Release v3.09-21a
 <!-- November 30, 2026 -->
 
-Corrections in dist/LIBC.LIB and z280dist/LIB280C.LIB.  Each one was proved
-under z88dk-ticks before the library module was replaced.  Append the next
-repair to this list.
+Phillip Stevens, 30 November 2026.
 
-1. memcpy returns the destination.
-2. memcmp compares bytes as unsigned char.
-3. strtok is the two-argument C89 function. tokscan keeps the old four-argument copier.
-4. gets strips a newline only.
-5. realloc allocates the new block first.
-6. free(NULL) does nothing.
-7. setvbuf rejects an sbrk failure.
-8. calloc rejects a product that does not fit in unsigned.
-9. malloc rejects a request the rounding would wrap.
-10. qsort indexes the pivot without a signed overflow.
-11. ctype classifies values 128..255 as controls.
-12. isprint is false for the space controls.
-13. fgets of one byte returns the empty string.
-14. FLT_EPSILON and DBL_EPSILON are 1.19209290e-07.
-15. atoi and atol skip every isspace character.
-16. index and rindex find the terminator the way strchr and strrchr do.
-17. labs returns the absolute value of a long.
-18. memmove copies an overlap and returns the destination.
-19. memchr scans unsigned bytes. strerror uses the CP/M error table.
-20. strcoll, strxfrm, strcspn, strpbrk, and strspn follow the C locale.
-21. div and ldiv divide toward zero. bsearch and atexit are in the library.
-22. strtol, strtoul, and strtod clamp on overflow. strtod is in LIBF.
-23. clearerr, fdopen, vfprintf, vsprintf, fgetpos, and tmpfile.
-24. clock returns -1. difftime returns the difference as a double.
-25. errno.h defines EDOM and ERANGE. sqrt, log, asin, and pow set errno.
-26. setlocale accepts "C" and "". localeconv returns the C locale.
-27. printf %i and scanf %u. scanf %s reads a token longer than 255 characters.
-28. LONG_MIN is (-2147483647L - 1). The old spelling was 0.
-29. offsetof casts to unsigned. An offset of 32768 was -32768.
-30. va_start steps a char parameter by an int. A long and a pointer were already right.
-31. The gen rebuild lists name the v3.09-4 string modules. strdup stays ahead of malloc.
-32. intptr_t is int. The unsigned typedef treated a pointer at 0x8000 as positive.
-33. malloc rejects a rounded size whose BLOCK multiple would wrap.
-34. setbuf(f, 0) clears the buffer size, so fputc does not store through address 0.
-35. strdup is ahead of malloc, strcpy, and strlen. A program that calls only strdup can link.
-36. mktime is ahead of timezone. A program that calls only mktime can link.
-37. atol, atof, and strtod classify a byte as unsigned char.
-38. atof accepts a leading plus.
-39. strftime of a zero size returns 0 and writes nothing.
-40. perror skips an empty prefix and uses strerror for a bad errno.
-41. RELIBGEN names the v3.09-4 string modules. strdup stays ahead of malloc.
-42. pow sets EDOM when the base is 0 and the exponent is not positive.
-43. strftime %x prints the day and month names.
-44. ungetc after fseek keeps the pushed character.
-45. mktime normalizes the fields and sets the weekday and yearday.
-46. scanf accepts a leading plus.
-47. scanf %i reads decimal, octal, or hexadecimal.
-48. printf field width is an int. A negative star width is left justification.
-49. printf and fprintf return the number of characters written.
-50. fflush of a null stream flushes streams that have unwritten output.
-51. strerror names a domain error and a range error.
-52. LIB280C no longer contains a second close module.
+This update repairs the C library shipped with V3.09-21.  The compiler
+driver is unchanged.  The corrected modules are in dist/LIBC.LIB,
+dist/LIBF.LIB, z280dist/LIB280C.LIB, and z280dist/LIB280F.LIB.  Each
+repair is described in [LIBRARY-REPAIRS.md](LIBRARY-REPAIRS.md).
