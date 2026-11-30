@@ -16,8 +16,8 @@ register char *	s;
 		s++;
 	} else if(*s == '+')
 		s++;
-	while(isdigit(*s))
-		a = a*10L + (*s++ - '0');
+	while(isdigit((unsigned char)*s))
+		a = a*10L + ((unsigned char)*s++ - '0');
 	if(sign)
 		return -a;
 	return a;

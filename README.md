@@ -1992,3 +1992,4 @@ repair to this list.
 34. setbuf(f, 0) clears the buffer size, so fputc does not store through address 0.
 35. strdup is ahead of malloc, strcpy, and strlen. A program that calls only strdup can link.
 36. mktime is ahead of timezone. A program that calls only mktime can link.
+37. atol, atof, and strtod classify a byte as unsigned char.

@@ -12,7 +12,7 @@ register char *	s;
 	double	ten;
 
 	ten = 10.0;
-	while(isspace(*s))
+	while(isspace((unsigned char)*s))
 		s++;
 	expsign = sign = 0;
 	if(*s == '-') {
@@ -21,12 +21,12 @@ register char *	s;
 	}
 	l = 0;
 	exp = 0;
-	while(isdigit(*s))
-		l = ten*l + (double)(*s++ - '0');
+	while(isdigit((unsigned char)*s))
+		l = ten*l + (double)((unsigned char)*s++ - '0');
 	if(*s == '.')
-		while(isdigit(*++s)) {
+		while(isdigit((unsigned char)*++s)) {
 			exp--;
-			l = ten*l + (double)(*s - '0');
+			l = ten*l + (double)((unsigned char)*s - '0');
 		}
 	eexp = 0;
 	if(*s == 'e' || *s == 'E') {
@@ -36,8 +36,8 @@ register char *	s;
 		}
 		if(*s == '+')
 			s++;
-		while(isdigit(*s))
-			eexp = eexp*10 + *s++ - '0';
+		while(isdigit((unsigned char)*s))
+			eexp = eexp*10 + (unsigned char)*s++ - '0';
 		if(expsign)
 			eexp = -eexp;
 	}
@@ -73,7 +73,7 @@ char **	end;
 
 	start = s;
 	ten = 10.0;
-	while(isspace(*s))
+	while(isspace((unsigned char)*s))
 		s++;
 	expsign = sign = 0;
 	if(*s == '-') {
@@ -84,16 +84,16 @@ char **	end;
 	l = 0;
 	exp = 0;
 	any = 0;
-	while(isdigit(*s)) {
+	while(isdigit((unsigned char)*s)) {
 		any = 1;
-		l = ten*l + (double)(*s++ - '0');
+		l = ten*l + (double)((unsigned char)*s++ - '0');
 	}
 	if(*s == '.') {
 		s++;
-		while(isdigit(*s)) {
+		while(isdigit((unsigned char)*s)) {
 			any = 1;
 			exp--;
-			l = ten*l + (double)(*s++ - '0');
+			l = ten*l + (double)((unsigned char)*s++ - '0');
 		}
 	}
 	eexp = 0;
@@ -106,9 +106,9 @@ char **	end;
 			s++;
 		} else if(*s == '+')
 			s++;
-		while(isdigit(*s)) {
+		while(isdigit((unsigned char)*s)) {
 			edig = 1;
-			eexp = eexp*10 + *s++ - '0';
+			eexp = eexp*10 + (unsigned char)*s++ - '0';
 		}
 		if(!edig)
 			s = emark;
