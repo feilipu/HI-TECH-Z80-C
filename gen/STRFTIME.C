@@ -121,6 +121,8 @@ size_t strftime(char *s, size_t maxs, char *f, struct tm *t)
       int w;
       char *p, *q, *r;
 
+      if(maxs == 0)
+            return 0;
       p = s;
       q = s + maxs - 1;
       while ((*f != '\0'))

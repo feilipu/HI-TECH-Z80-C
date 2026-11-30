@@ -1994,3 +1994,4 @@ repair to this list.
 36. mktime is ahead of timezone. A program that calls only mktime can link.
 37. atol, atof, and strtod classify a byte as unsigned char.
 38. atof accepts a leading plus.
+39. strftime of a zero size returns 0 and writes nothing.
